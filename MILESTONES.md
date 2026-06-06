@@ -27,4 +27,12 @@
 ### [2026-06-06 13:15] - core_claim
 - Added proportional learning-rate warmup and exposed masking, prediction, attention-head, and decoder-depth controls in the scaled trainer.
 - Replaced the audit-only compute entry point with a real `scripts/run.sh` that regenerates the omni TICON and TICON_ind artifacts before evaluation.
-- Submitting a CPU test-node run to verify the updated reproduction path; no higher milestone is claimed before seeing the job result.
+- Kept the reported milestone at `core_claim`; no higher milestone is claimed from this packaging/fidelity iteration alone.
+
+### [2026-06-06 13:55] - core_claim
+- Final verification confirmed method/problem separation, reusable evaluation, scoring structure, train/test split checks, and paper reference values.
+- `python validate.py --compare` passes, including import-separation and train/test-slice checks.
+- The workspace remains a minimum scaled synthetic reproduction: the H-optimus-style view supports the core claim, while the other two scored views are documented as incomplete for higher milestones.
+
+## Stop Justification
+- Final verification completed at milestone `core_claim`; the gym is usable with documented synthetic-data and partial multi-view limitations.

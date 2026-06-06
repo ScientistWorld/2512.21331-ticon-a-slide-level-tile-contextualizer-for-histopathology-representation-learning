@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim
-notes: "CPU test-node run: regenerate TICON and TICON_ind artifacts from scratch with proportional warmup/config controls, then evaluate canonical and train/test split scores."
+notes: "Final verification complete: core_claim gym is usable with documented synthetic-data and partial multi-view limitations."
