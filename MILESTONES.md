@@ -41,4 +41,4 @@
 - `core_claim_plus` is not restored because the fixed-evaluator UNI2-style and CONCH-style full-context rows do not beat their tile baselines.
 
 ## Stop Justification
-- Finalized at `core_claim`. The paper method runs end to end, evaluation is independent and validated, and the strongest fixed-evaluator artifact supports the central contextualization claim on one non-trivial setting.
+- Completed at milestone `core_claim`.
