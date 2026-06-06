@@ -16,5 +16,5 @@ A successful solution should:
 
 - Improve local tile classification macro-F1 over the same base tile features without contextualization.
 - Show that the improvement comes from slide/grid context by outperforming an isolated-tile variant that receives only one tile at a time.
-- Preserve resource constraints: the contextualizer must stay within the benchmark's fixed architecture and parameter budget rather than winning by scaling up.
+- Preserve resource constraints: the contextual representation model must stay within the benchmark's fixed parameter and embedding-size budget rather than winning by scaling up.
 - Work on the fixed synthetic train/validation/test splits without using test labels, external labels, or additional generated training data.

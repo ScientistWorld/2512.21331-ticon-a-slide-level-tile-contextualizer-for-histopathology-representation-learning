@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim
-notes: "CPU validation job to regenerate canonical scores with measured recall diagnostics and verify train/test split evaluation after the scoring-contract fix."
+notes: "Final verification complete: core_claim gym is usable, with synthetic-data and partial-view limitations documented."

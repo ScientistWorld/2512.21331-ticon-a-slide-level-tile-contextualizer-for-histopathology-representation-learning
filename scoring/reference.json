@@ -14,6 +14,16 @@
           "higher_is_better": false,
           "coefficient": -0.1,
           "description": "Trainable contextualizer parameter count in millions; lower is better for the resource constraint."
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Zero-weight diagnostic for train/test split calibration; not used for gym ranking."
+        },
+        "worst_class_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Zero-weight diagnostic tracking the weakest class recall; not used for gym ranking."
         }
       },
       "results": {
@@ -53,6 +63,16 @@
           "higher_is_better": false,
           "coefficient": -0.1,
           "description": "Trainable contextualizer parameter count in millions; lower is better for the resource constraint."
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Zero-weight diagnostic for train/test split calibration; not used for gym ranking."
+        },
+        "worst_class_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Zero-weight diagnostic tracking the weakest class recall; not used for gym ranking."
         }
       },
       "results": {
@@ -92,6 +112,16 @@
           "higher_is_better": false,
           "coefficient": -0.1,
           "description": "Trainable contextualizer parameter count in millions; lower is better for the resource constraint."
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Zero-weight diagnostic for train/test split calibration; not used for gym ranking."
+        },
+        "worst_class_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Zero-weight diagnostic tracking the weakest class recall; not used for gym ranking."
         }
       },
       "results": {

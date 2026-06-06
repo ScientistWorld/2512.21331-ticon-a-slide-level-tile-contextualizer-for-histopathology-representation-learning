@@ -6,11 +6,11 @@ This benchmark studies dense tile representation learning for slide-like grids. 
 
 ## Core Contribution
 
-The paper's contribution is a contextual tile-embedding stage trained without tile labels, then reused for downstream local classification. Future work should improve this kind of contextual representation learning: how fixed tile embeddings are combined across a spatial grid, how masked or self-supervised objectives teach context, and how the resulting tile embeddings support downstream local decisions.
+The paper's contribution is a contextual tile-embedding stage trained without tile labels, then reused for downstream local classification. Future work should improve this kind of contextual representation learning: how fixed tile embeddings are combined across a spatial grid, how unlabeled data can teach useful context, and how the resulting tile embeddings support downstream local decisions.
 
 ## Approach Scope
 
-Scientist agents should stay within the family of tile-embedding contextualizers. Valid work includes changing the self-supervised objective, mask sampling, positional encoding, projector design, contextualizer architecture, optimization schedule, or how multiple synthetic tile-encoder views are aligned. Methods may also improve the downstream probe protocol only if the same protocol is applied fairly to all compared embedding variants.
+Scientist agents should stay within the family of tile-embedding contextualizers. Valid work includes changing the representation-learning objective, spatial context model, optimization schedule, or how multiple synthetic tile-encoder views are combined. Methods may also improve the downstream probe protocol only if the same protocol is applied fairly to all compared embedding variants.
 
 The method must still operate over fixed per-tile embeddings and produce one output embedding per tile. It should preserve the distinction between full-context inference and isolated-tile inference so the contextual contribution remains measurable.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthetic WSI-like feature grids for scaled TICON reproduction.
+"""Synthetic WSI-like feature grids for contextual tile representation learning.
 
 The original paper pretrains on TCGA WSI tile embeddings extracted from several
 large pathology foundation models. Those assets are too large and partly gated

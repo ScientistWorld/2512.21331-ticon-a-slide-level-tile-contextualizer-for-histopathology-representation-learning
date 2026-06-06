@@ -14,9 +14,9 @@ The benchmark is about improving representations over fixed non-contextual tile 
 
 ## Model Budget
 
-The contextualizer must stay within the parameter and embedding-dimension limits declared in the implementation metadata. A scientist may change training losses, masking schedules, projector design, attention details, normalization, or optimization, but may not simply scale the contextualizer beyond the fixed budget or append a much larger external model.
+The contextual representation model must stay within the parameter and embedding-dimension limits declared in the implementation metadata. A scientist may change how representations are learned or optimized, but may not simply scale the model beyond the fixed budget or append a much larger external model.
 
-Parameter count must include trainable input projectors, the shared contextualizer, decoder components used during training, output projectors, and any additional trainable modules that affect inference embeddings.
+Parameter count must include every trainable component needed to produce the submitted inference embeddings, plus any trainable component whose learned state affects those embeddings.
 
 ## Evaluation Protocol
 
