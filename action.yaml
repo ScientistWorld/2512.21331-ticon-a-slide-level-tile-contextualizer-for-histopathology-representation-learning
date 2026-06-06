@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "Run the scaled TICON reproduction end-to-end on CPU: generate synthetic slide-grid features, train OFMM contextualizer, export embeddings, evaluate k-NN macro-F1, and compare scores."
+milestone: method_runs
+notes: "Second CPU test run after making the synthetic tile task harder and evaluating TICON tile embeddings as original+contextual concatenations. Goal: verify whether full-context TICON now beats non-contextual and isolated variants for core_claim."

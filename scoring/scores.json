@@ -3,15 +3,15 @@
     "catch_tile_classification": {
       "results": {
         "tile_encoder_only": {
-          "f1_macro": 95.08292196535844,
+          "f1_macro": 55.12195347673193,
           "contextualizer_params_M": 0.0
         },
         "ticon_isolated": {
-          "f1_macro": 94.53203673885065,
+          "f1_macro": 54.81209782090809,
           "contextualizer_params_M": 0.42081600427627563
         },
         "ticon_contextual": {
-          "f1_macro": 91.08446391163693,
+          "f1_macro": 55.978354197056554,
           "contextualizer_params_M": 0.42081600427627563
         }
       }
