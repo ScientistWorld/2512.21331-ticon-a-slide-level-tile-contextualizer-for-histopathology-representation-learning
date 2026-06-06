@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Deterministic half-test split over exported embeddings; 36 train metric values and 36 test metric values populated across 3 experiments x 4 methods x 3 scored benefit metrics plus parameter constraint; train/test F1 gaps stay within about 1.9 points and no class metrics saturate. Caveat: proposed variants only modestly beat or sometimes trail the tile baseline, so this is a low-margin gym."
+notes: "Made script entry points resolve the repo root dynamically; download.sh already regenerates the tracked synthetic-data dependency with no external fetches needed."

@@ -18,7 +18,8 @@
 
 set -e
 
-cd /home/user
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
 
 if [ ! -f data/synthetic_ticon.npz ]; then
   python data/synthetic_ticon.py --output data/synthetic_ticon.npz
