@@ -20,4 +20,6 @@ set -e
 
 cd /home/user
 
-python data/synthetic_ticon.py --output data/synthetic_ticon.npz
+if [ ! -f data/synthetic_ticon.npz ]; then
+  python data/synthetic_ticon.py --output data/synthetic_ticon.npz
+fi

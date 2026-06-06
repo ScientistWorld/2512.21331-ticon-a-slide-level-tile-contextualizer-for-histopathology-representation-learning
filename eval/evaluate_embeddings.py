@@ -44,10 +44,12 @@ def flatten_split(arr: np.ndarray, labels: np.ndarray, split: np.ndarray, name: 
     return arr[mask].reshape(-1, arr.shape[-1]), labels[mask].reshape(-1)
 
 
-def score_feature_set(data: np.lib.npyio.NpzFile, keys: tuple[str, ...]) -> dict[str, float]:
-    labels = data["labels"]
-    split = data["split"]
-    x = np.concatenate([data[key] for key in keys], axis=-1)
+def score_feature_set(
+    labels: np.ndarray,
+    split: np.ndarray,
+    arrays: tuple[np.ndarray, ...],
+) -> dict[str, float]:
+    x = np.concatenate(arrays, axis=-1)
     train_x, train_y = flatten_split(x, labels, split, "train")
     val_x, val_y = flatten_split(x, labels, split, "val")
     test_x, test_y = flatten_split(x, labels, split, "test")
@@ -73,35 +75,59 @@ EXPERIMENT_BY_ENCODER = {
 }
 
 
-def available_encoder_ids(data: np.lib.npyio.NpzFile) -> list[int]:
+def available_encoder_ids(benchmark: np.lib.npyio.NpzFile) -> list[int]:
     ids = []
-    for key in data.files:
-        if key.startswith("baseline_"):
-            suffix = key.split("_", 1)[1]
-            if suffix.isdigit():
-                ids.append(int(suffix))
-    return sorted(ids)
+    for i in range(len(benchmark["encoder_dims"])):
+        if f"features_{i}" in benchmark:
+            ids.append(i)
+    return ids
 
 
-def score_encoder(data: np.lib.npyio.NpzFile, encoder_id: int) -> dict[str, dict[str, float]]:
+def _artifact_array(
+    artifact: np.lib.npyio.NpzFile,
+    key: str,
+    expected_shape: tuple[int, int],
+) -> np.ndarray:
+    if key not in artifact:
+        raise KeyError(f"Missing {key} in submitted artifact")
+    arr = artifact[key]
+    if arr.shape[:2] != expected_shape:
+        raise ValueError(f"{key} has shape {arr.shape}; expected first dimensions {expected_shape}")
+    return arr
+
+
+def score_encoder(
+    benchmark: np.lib.npyio.NpzFile,
+    artifact: np.lib.npyio.NpzFile,
+    encoder_id: int,
+    contextual_name: str,
+    isolated_name: str,
+    include_baseline: bool,
+) -> dict[str, dict[str, float]]:
     results = {}
-    baseline_key = f"baseline_{encoder_id}"
-    baseline = score_feature_set(data, (baseline_key,))
-    results["tile_encoder_only"] = {
-        "f1_macro": baseline["f1_macro"],
-        "contextualizer_params_M": 0.0,
-    }
-    if f"isolated_{encoder_id}" in data:
-        iso = score_feature_set(data, (baseline_key, f"isolated_{encoder_id}"))
-        results["ticon_isolated"] = {
-            "f1_macro": iso["f1_macro"],
-            "contextualizer_params_M": float(data["param_count_M"]),
+    labels = benchmark["labels"]
+    split = benchmark["split"]
+    expected_shape = labels.shape
+    baseline = benchmark[f"features_{encoder_id}"]
+    if include_baseline:
+        baseline_score = score_feature_set(labels, split, (baseline,))
+        results["tile_encoder_only"] = {
+            "f1_macro": baseline_score["f1_macro"],
+            "contextualizer_params_M": 0.0,
         }
-    if f"contextual_{encoder_id}" in data:
-        ctx = score_feature_set(data, (baseline_key, f"contextual_{encoder_id}"))
-        results["ticon_contextual"] = {
+    if f"isolated_{encoder_id}" in artifact:
+        isolated = _artifact_array(artifact, f"isolated_{encoder_id}", expected_shape)
+        iso = score_feature_set(labels, split, (baseline, isolated))
+        results[isolated_name] = {
+            "f1_macro": iso["f1_macro"],
+            "contextualizer_params_M": float(artifact["param_count_M"]),
+        }
+    if f"contextual_{encoder_id}" in artifact:
+        contextual = _artifact_array(artifact, f"contextual_{encoder_id}", expected_shape)
+        ctx = score_feature_set(labels, split, (baseline, contextual))
+        results[contextual_name] = {
             "f1_macro": ctx["f1_macro"],
-            "contextualizer_params_M": float(data["param_count_M"]),
+            "contextualizer_params_M": float(artifact["param_count_M"]),
         }
     return results
 
@@ -109,22 +135,42 @@ def score_encoder(data: np.lib.npyio.NpzFile, encoder_id: int) -> dict[str, dict
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", type=Path, default=Path("outputs/ticon_embeddings.npz"))
+    parser.add_argument("--data", type=Path, default=Path("data/synthetic_ticon.npz"))
     parser.add_argument("--scores", type=Path, default=Path("scoring/scores.json"))
     parser.add_argument("--encoder-id", default="all", help="Encoder id to score, or 'all'.")
+    parser.add_argument("--contextual-name", default="ticon_contextual")
+    parser.add_argument("--isolated-name", default="ticon_isolated")
+    parser.add_argument("--no-baseline", action="store_true")
+    parser.add_argument("--merge", action="store_true", help="Merge results into an existing scores.json.")
     args = parser.parse_args()
 
-    data = np.load(args.input)
+    benchmark = np.load(args.data)
+    artifact = np.load(args.input)
     if args.encoder_id == "all":
-        encoder_ids = available_encoder_ids(data)
+        encoder_ids = available_encoder_ids(benchmark)
     else:
         encoder_ids = [int(args.encoder_id)]
 
-    experiments = {}
+    if args.merge and args.scores.exists():
+        scores = json.loads(args.scores.read_text())
+        experiments = scores.setdefault("experiments", {})
+    else:
+        experiments = {}
     for encoder_id in encoder_ids:
-        if f"baseline_{encoder_id}" not in data:
-            raise KeyError(f"Missing baseline_{encoder_id} in {args.input}")
+        if f"features_{encoder_id}" not in benchmark:
+            raise KeyError(f"Missing features_{encoder_id} in fixed benchmark data {args.data}")
         experiment = EXPERIMENT_BY_ENCODER.get(encoder_id, f"catch_encoder_{encoder_id}_tile_classification")
-        experiments[experiment] = {"results": score_encoder(data, encoder_id)}
+        experiment_scores = experiments.setdefault(experiment, {"results": {}})
+        experiment_scores.setdefault("results", {}).update(
+            score_encoder(
+                benchmark,
+                artifact,
+                encoder_id,
+                args.contextual_name,
+                args.isolated_name,
+                include_baseline=not args.no_baseline,
+            )
+        )
 
     scores = {"experiments": experiments}
     args.scores.parent.mkdir(parents=True, exist_ok=True)

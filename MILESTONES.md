@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -17,5 +17,10 @@
 - Full-context TICON improves on two of three encoder views; the third view improves in isolated mode but not full-context mode, so higher milestones are not claimed.
 - `python validate.py --compare` passes with import separation and output-based evaluation checks.
 
+### [2026-06-06 00:00] - core_claim
+- Continuation audit found that the evaluator trusted labels, splits, and baseline features from submitted artifacts.
+- Fixed evaluation to load fixed benchmark labels, splits, and base features from `data/synthetic_ticon.npz`; submitted artifacts now provide only embeddings and parameter metadata.
+- Added the paper's single-target contextualizer ablation target and prepared a job to rerun omni TICON plus the single-target ablation under the fixed evaluator.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Active continuation: fixed evaluator integrity issue and submitted a verification/ablation job.

@@ -28,8 +28,27 @@ mkdir -p scoring
 
 INPUT_PATH="${1:-outputs/ticon_embeddings.npz}"
 ENCODER_ID="${2:-all}"
+DATA_PATH="${DATA_PATH:-data/synthetic_ticon.npz}"
+CONTEXTUAL_NAME="${CONTEXTUAL_NAME:-ticon_contextual}"
+ISOLATED_NAME="${ISOLATED_NAME:-ticon_isolated}"
+MERGE_FLAG="${MERGE_FLAG:-0}"
+BASELINE_FLAG="${BASELINE_FLAG:-1}"
 
-python eval/evaluate_embeddings.py \
-  --input "$INPUT_PATH" \
-  --encoder-id "$ENCODER_ID" \
+ARGS=(
+  --input "$INPUT_PATH"
+  --data "$DATA_PATH"
+  --encoder-id "$ENCODER_ID"
   --scores scoring/scores.json
+  --contextual-name "$CONTEXTUAL_NAME"
+  --isolated-name "$ISOLATED_NAME"
+)
+
+if [ "$MERGE_FLAG" = "1" ]; then
+  ARGS+=(--merge)
+fi
+
+if [ "$BASELINE_FLAG" = "0" ]; then
+  ARGS+=(--no-baseline)
+fi
+
+python eval/evaluate_embeddings.py "${ARGS[@]}"

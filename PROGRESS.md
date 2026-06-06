@@ -8,6 +8,8 @@
 - Expanded evaluation to score all three exported encoder views as separate CATCH-style experiments.
 - Added runnable scripts for data generation, method training/export, baseline export, evaluation, and end-to-end reproduction.
 - `python validate.py --compare` passes in the compute container for the final three-view scoring file.
+- Continuation audit fixed an evaluator integrity issue: evaluation now loads labels, splits, and base tile features from the fixed benchmark data instead of trusting submitted artifacts.
+- Added a single-target masked-modeling ablation path corresponding to the paper's TICON_ind comparison; the next submitted job reruns omni TICON and the ablation under the fixed evaluator.
 
 ## Results
 
@@ -19,8 +21,9 @@
 
 ## Remaining
 
-- No required work remains for the packaged `core_claim_plus` gym.
-- To push beyond this point, future work should test larger model scale, longer pretraining, or more realistic pathology features. The current agent stopped before tuning the synthetic benchmark around the one failing encoder view.
+- Verify the fixed evaluator and single-target ablation in the compute container.
+- If omni TICON beats the single-target ablation on enough views, update the milestone to reflect the secondary omni-pretraining claim.
+- To push beyond this point, future work should test larger model scale, longer pretraining, or more realistic pathology features. The current synthetic benchmark still has one failing full-context encoder view.
 
 ## Issues
 
@@ -28,6 +31,7 @@
 - Local login Python lacks NumPy, so full validation is deferred to the captured container setup rather than installing packages ad hoc on the login node.
 - The first synthetic dataset was too easy and evaluation used contextual embeddings alone. The revised dataset reduces per-tile class signal and the evaluator now concatenates original and contextualized embeddings for TICON tile-level scoring, matching the paper's tile-task protocol.
 - The final CONCH-style synthetic view favors isolated TICON over full-context TICON; this is documented as a reproduction limitation rather than hidden.
+- Continuation audit found that the old evaluator trusted labels and splits embedded in the method artifact. This has been fixed, but the full scoring rerun is pending compute-container execution.
 
 ## Deviations from Paper
 
