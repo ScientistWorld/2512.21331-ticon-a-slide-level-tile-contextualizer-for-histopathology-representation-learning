@@ -141,7 +141,9 @@ class TICON(nn.Module):
         bsz, n_tokens, _ = x.shape
         device = x.device
         n_visible = max(1, int(round(n_tokens * (1.0 - self.config.mask_ratio))))
-        n_pred = max(1, int(round(n_tokens * self.config.prediction_ratio)))
+        n_visible = min(n_visible, n_tokens - 1)
+        n_masked = n_tokens - n_visible
+        n_pred = min(max(1, int(round(n_tokens * self.config.prediction_ratio))), n_masked)
 
         visible_idx = []
         pred_idx = []
@@ -149,9 +151,7 @@ class TICON(nn.Module):
             perm = torch.randperm(n_tokens, device=device, generator=generator)
             visible = perm[:n_visible]
             masked = perm[n_visible:]
-            pred = masked[: min(n_pred, masked.numel())]
-            if pred.numel() < n_pred:
-                pred = perm[:n_pred]
+            pred = masked[:n_pred]
             visible_idx.append(visible)
             pred_idx.append(pred)
         visible_idx_t = torch.stack(visible_idx)

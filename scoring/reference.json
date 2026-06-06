@@ -23,17 +23,17 @@
         "ticon_isolated": {
           "type": "proposed",
           "f1_macro": 86.6,
-          "contextualizer_params_M": 203.0
+          "contextualizer_params_M": 228.0
         },
         "ticon_ind_contextual": {
           "type": "proposed",
           "f1_macro": 86.8,
-          "contextualizer_params_M": 203.0
+          "contextualizer_params_M": 228.0
         },
         "ticon_contextual": {
           "type": "proposed",
           "f1_macro": 87.6,
-          "contextualizer_params_M": 203.0
+          "contextualizer_params_M": 228.0
         }
       }
     },
@@ -60,17 +60,17 @@
         "ticon_isolated": {
           "type": "proposed",
           "f1_macro": 85.8,
-          "contextualizer_params_M": 203.0
+          "contextualizer_params_M": 228.0
         },
         "ticon_ind_contextual": {
           "type": "proposed",
           "f1_macro": 86.3,
-          "contextualizer_params_M": 203.0
+          "contextualizer_params_M": 228.0
         },
         "ticon_contextual": {
           "type": "proposed",
           "f1_macro": 86.9,
-          "contextualizer_params_M": 203.0
+          "contextualizer_params_M": 228.0
         }
       }
     },
@@ -97,17 +97,17 @@
         "ticon_isolated": {
           "type": "proposed",
           "f1_macro": 83.2,
-          "contextualizer_params_M": 203.0
+          "contextualizer_params_M": 228.0
         },
         "ticon_ind_contextual": {
           "type": "proposed",
           "f1_macro": 83.4,
-          "contextualizer_params_M": 203.0
+          "contextualizer_params_M": 228.0
         },
         "ticon_contextual": {
           "type": "proposed",
           "f1_macro": 84.9,
-          "contextualizer_params_M": 203.0
+          "contextualizer_params_M": 228.0
         }
       }
     }
