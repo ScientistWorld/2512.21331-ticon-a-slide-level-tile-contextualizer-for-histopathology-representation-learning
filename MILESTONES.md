@@ -22,5 +22,9 @@
 - Fixed evaluation to load fixed benchmark labels, splits, and base features from `data/synthetic_ticon.npz`; submitted artifacts now provide only embeddings and parameter metadata.
 - Added the paper's single-target contextualizer ablation target and prepared a job to rerun omni TICON plus the single-target ablation under the fixed evaluator.
 
+### [2026-06-06 00:00] - core_claim
+- Job `0f992985-22d` ran the fixed-evaluator training and ablation path but failed validation because it emitted an unsupported `ticon_ind_isolated` method.
+- Patched the ablation evaluation path to skip isolated single-target rows and resubmit only paper-backed `ticon_ind_contextual` scores.
+
 ## Stop Justification
 - Active continuation: fixed evaluator integrity issue and submitted a verification/ablation job.

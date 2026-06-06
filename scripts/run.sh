@@ -28,7 +28,7 @@ python method/train_ticon.py \
   --single-target
 
 CONTEXTUAL_NAME=ticon_ind_contextual \
-ISOLATED_NAME=ticon_ind_isolated \
+ISOLATED_NAME=__skip__ \
 MERGE_FLAG=1 \
 BASELINE_FLAG=0 \
   bash scripts/evaluate.sh outputs/ticon_single_target_embeddings.npz

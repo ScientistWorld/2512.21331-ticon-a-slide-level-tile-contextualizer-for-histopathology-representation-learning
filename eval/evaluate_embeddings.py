@@ -115,7 +115,7 @@ def score_encoder(
             "f1_macro": baseline_score["f1_macro"],
             "contextualizer_params_M": 0.0,
         }
-    if f"isolated_{encoder_id}" in artifact:
+    if isolated_name != "__skip__" and f"isolated_{encoder_id}" in artifact:
         isolated = _artifact_array(artifact, f"isolated_{encoder_id}", expected_shape)
         iso = score_feature_set(labels, split, (baseline, isolated))
         results[isolated_name] = {

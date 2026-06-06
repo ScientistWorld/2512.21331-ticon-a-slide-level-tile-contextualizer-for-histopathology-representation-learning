@@ -14,10 +14,6 @@
           "f1_macro": 55.913723515884705,
           "contextualizer_params_M": 0.42081600427627563
         },
-        "ticon_ind_isolated": {
-          "f1_macro": 54.64110457969166,
-          "contextualizer_params_M": 0.42081600427627563
-        },
         "ticon_ind_contextual": {
           "f1_macro": 55.64517955603745,
           "contextualizer_params_M": 0.42081600427627563
@@ -38,10 +34,6 @@
           "f1_macro": 56.6864216175003,
           "contextualizer_params_M": 0.42081600427627563
         },
-        "ticon_ind_isolated": {
-          "f1_macro": 56.76823235636568,
-          "contextualizer_params_M": 0.42081600427627563
-        },
         "ticon_ind_contextual": {
           "f1_macro": 56.71706380874062,
           "contextualizer_params_M": 0.42081600427627563
@@ -60,10 +52,6 @@
         },
         "ticon_contextual": {
           "f1_macro": 55.9272524464115,
-          "contextualizer_params_M": 0.42081600427627563
-        },
-        "ticon_ind_isolated": {
-          "f1_macro": 57.395862451025856,
           "contextualizer_params_M": 0.42081600427627563
         },
         "ticon_ind_contextual": {

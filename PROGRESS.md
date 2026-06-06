@@ -32,6 +32,7 @@
 - The first synthetic dataset was too easy and evaluation used contextual embeddings alone. The revised dataset reduces per-tile class signal and the evaluator now concatenates original and contextualized embeddings for TICON tile-level scoring, matching the paper's tile-task protocol.
 - The final CONCH-style synthetic view favors isolated TICON over full-context TICON; this is documented as a reproduction limitation rather than hidden.
 - Continuation audit found that the old evaluator trusted labels and splits embedded in the method artifact. This has been fixed, but the full scoring rerun is pending compute-container execution.
+- Job `0f992985-22d` successfully ran both omni and single-target trainings with the fixed evaluator, but failed validation because `scores.json` included `ticon_ind_isolated`, a method not present in `reference.json`. The evaluator/run script now skips that unsupported ablation output and keeps only the paper-backed `ticon_ind_contextual` row.
 
 ## Deviations from Paper
 

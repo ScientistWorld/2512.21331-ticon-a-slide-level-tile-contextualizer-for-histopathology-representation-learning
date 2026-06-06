@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run fixed-evaluator verification plus single-target TICON_ind ablation. Expected output merges omni and ablation scores into scoring/scores.json and validates."
+notes: "Retry fixed-evaluator verification plus TICON_ind ablation after removing unsupported ticon_ind_isolated rows from scores.json."
