@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Made script entry points resolve the repo root dynamically; download.sh already regenerates the tracked synthetic-data dependency with no external fetches needed."
+notes: "CPU validation job to regenerate canonical scores with measured recall diagnostics and verify train/test split evaluation after the scoring-contract fix."
