@@ -2,9 +2,8 @@
 """Visible train-slice scoring for exported tile embeddings.
 
 This evaluator is intentionally method-agnostic: it reads embedding artifacts
-from outputs/ and never imports method/. The train slice is one deterministic
-half of the original benchmark test slides; eval/test uses the complementary
-half with the same protocol and scale.
+from outputs/ and never imports method/. The train slice is a deterministic
+visible subset of the original benchmark test slides.
 """
 
 from __future__ import annotations
@@ -38,6 +37,17 @@ def macro_f1(y_true: np.ndarray, y_pred: np.ndarray, num_classes: int) -> float:
         denom = 2 * tp + fp + fn
         scores.append(0.0 if denom == 0 else (2 * tp) / denom)
     return float(np.mean(scores))
+
+
+def per_class_recall(y_true: np.ndarray, y_pred: np.ndarray, num_classes: int) -> np.ndarray:
+    recalls = []
+    for cls in range(num_classes):
+        positives = np.sum(y_true == cls)
+        if positives == 0:
+            recalls.append(0.0)
+        else:
+            recalls.append(float(np.sum((y_true == cls) & (y_pred == cls)) / positives))
+    return np.asarray(recalls, dtype=np.float64)
 
 
 def knn_predict(train_x: np.ndarray, train_y: np.ndarray, test_x: np.ndarray, k: int) -> np.ndarray:
@@ -93,8 +103,11 @@ def score_feature_set(
         if score > best_val:
             best_k, best_val = k, score
     eval_pred = knn_predict(train_x, train_y, eval_x, best_k)
+    recalls = per_class_recall(eval_y, eval_pred, num_classes)
     return {
         "f1_macro": 100.0 * macro_f1(eval_y, eval_pred, num_classes),
+        "balanced_accuracy": 100.0 * float(np.mean(recalls)),
+        "worst_class_recall": 100.0 * float(np.min(recalls)),
         "selected_k": float(best_k),
         "val_f1_macro": 100.0 * best_val,
     }
@@ -197,6 +210,8 @@ def score_artifact(
                 "tile_encoder_only",
                 {
                     "f1_macro": baseline_score["f1_macro"],
+                    "balanced_accuracy": baseline_score["balanced_accuracy"],
+                    "worst_class_recall": baseline_score["worst_class_recall"],
                     "contextualizer_params_M": 0.0,
                 },
                 allowed_names,
@@ -210,6 +225,8 @@ def score_artifact(
                 iso_name,
                 {
                     "f1_macro": isolated_score["f1_macro"],
+                    "balanced_accuracy": isolated_score["balanced_accuracy"],
+                    "worst_class_recall": isolated_score["worst_class_recall"],
                     "contextualizer_params_M": float(artifact["param_count_M"]),
                 },
                 allowed_names,
@@ -223,6 +240,8 @@ def score_artifact(
                 ctx_name,
                 {
                     "f1_macro": contextual_score["f1_macro"],
+                    "balanced_accuracy": contextual_score["balanced_accuracy"],
+                    "worst_class_recall": contextual_score["worst_class_recall"],
                     "contextualizer_params_M": float(artifact["param_count_M"]),
                 },
                 allowed_names,
