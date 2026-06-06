@@ -66,15 +66,24 @@ def score_feature_set(data: np.lib.npyio.NpzFile, keys: tuple[str, ...]) -> dict
     }
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--input", type=Path, default=Path("outputs/ticon_embeddings.npz"))
-    parser.add_argument("--scores", type=Path, default=Path("scoring/scores.json"))
-    parser.add_argument("--encoder-id", type=int, default=0)
-    args = parser.parse_args()
+EXPERIMENT_BY_ENCODER = {
+    0: "catch_hoptimus_tile_classification",
+    1: "catch_uni2_tile_classification",
+    2: "catch_conch_tile_classification",
+}
 
-    data = np.load(args.input)
-    encoder_id = args.encoder_id
+
+def available_encoder_ids(data: np.lib.npyio.NpzFile) -> list[int]:
+    ids = []
+    for key in data.files:
+        if key.startswith("baseline_"):
+            suffix = key.split("_", 1)[1]
+            if suffix.isdigit():
+                ids.append(int(suffix))
+    return sorted(ids)
+
+
+def score_encoder(data: np.lib.npyio.NpzFile, encoder_id: int) -> dict[str, dict[str, float]]:
     results = {}
     baseline_key = f"baseline_{encoder_id}"
     baseline = score_feature_set(data, (baseline_key,))
@@ -94,8 +103,30 @@ def main() -> None:
             "f1_macro": ctx["f1_macro"],
             "contextualizer_params_M": float(data["param_count_M"]),
         }
+    return results
 
-    scores = {"experiments": {"catch_tile_classification": {"results": results}}}
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", type=Path, default=Path("outputs/ticon_embeddings.npz"))
+    parser.add_argument("--scores", type=Path, default=Path("scoring/scores.json"))
+    parser.add_argument("--encoder-id", default="all", help="Encoder id to score, or 'all'.")
+    args = parser.parse_args()
+
+    data = np.load(args.input)
+    if args.encoder_id == "all":
+        encoder_ids = available_encoder_ids(data)
+    else:
+        encoder_ids = [int(args.encoder_id)]
+
+    experiments = {}
+    for encoder_id in encoder_ids:
+        if f"baseline_{encoder_id}" not in data:
+            raise KeyError(f"Missing baseline_{encoder_id} in {args.input}")
+        experiment = EXPERIMENT_BY_ENCODER.get(encoder_id, f"catch_encoder_{encoder_id}_tile_classification")
+        experiments[experiment] = {"results": score_encoder(data, encoder_id)}
+
+    scores = {"experiments": experiments}
     args.scores.parent.mkdir(parents=True, exist_ok=True)
     args.scores.write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps(scores, indent=2))

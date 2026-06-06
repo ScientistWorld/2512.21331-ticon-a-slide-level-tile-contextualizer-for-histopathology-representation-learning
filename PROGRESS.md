@@ -5,19 +5,21 @@
 - Audited the inherited workspace and found it was scaffold-only: no method code, no evaluation code, no real scoring files, and template documentation.
 - Implemented a scaled but faithful TICON/OFMM reproduction: deterministic slide-like feature grids, encoder-specific projectors, shared transformer contextualizer with 2D ALiBi-style bias, random masking, partial prediction, cross-attention decoder, multi-target cosine reconstruction, full-context and isolated inference modes.
 - Implemented independent evaluation in `eval/` that reads exported embeddings and computes tile-level macro-F1 with k-NN probing without importing `method/`.
+- Expanded evaluation to score all three exported encoder views as separate CATCH-style experiments.
 - Added runnable scripts for data generation, method training/export, baseline export, evaluation, and end-to-end reproduction.
-- `python validate.py --reference-only` passes.
+- `python validate.py --compare` passed in the compute container for the minimum setting.
 
 ## Results
 
 - First submitted job ran end to end and wrote `scoring/scores.json`, but the result did not support the claim: non-contextual baseline reached 95.08 macro-F1, isolated TICON reached 94.53, and full-context TICON reached 91.08. This fails the synthetic-difficulty requirement because the baseline is above 95% and context hurts.
-- Paper reference target captured in `scoring/reference.json`: CATCH H-optimus-1 tile classification improves from 86.2 F1 to 87.6 F1 with full TICON context, with isolated TICON at 86.6 F1.
+- Second submitted job ran the revised task end to end and supports the core claim on the minimum setting: non-contextual baseline reached 55.12 macro-F1, isolated TICON reached 54.81, and full-context TICON reached 55.98. The baseline is non-trivial and full slide context is better than both alternatives.
+- Paper reference targets captured in `scoring/reference.json`: CATCH H-optimus-1 improves from 86.2 F1 to 87.6 with full TICON context, UNI2-h improves from 85.5 to 86.9, and CONCHv1.5 improves from 81.6 to 84.9.
 
 ## Remaining
 
-- Run the revised packaged pipeline in the compute environment.
-- Inspect `scoring/scores.json`; if full-context TICON does not beat both non-contextual and isolated variants, continue adjusting scale/training while preserving the paper algorithm.
-- After successful results, update milestone to at least `core_claim` and run `python validate.py --compare`.
+- Run the expanded evaluator in the compute environment to score all three encoder views.
+- If full-context TICON improves over the baseline and isolated variant on additional views, update the milestone to `core_claim_plus`.
+- If an added view underperforms, inspect whether the issue is optimization, synthetic data difficulty, or scoring sensitivity while preserving the paper algorithm.
 
 ## Issues
 

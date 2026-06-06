@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "Second CPU test run after making the synthetic tile task harder and evaluating TICON tile embeddings as original+contextual concatenations. Goal: verify whether full-context TICON now beats non-contextual and isolated variants for core_claim."
+milestone: core_claim
+notes: "Expanded CPU test run: rerun scaled TICON/OFMM and evaluate all three synthetic encoder views as CATCH-style experiments. Goal: check whether the contextual gain extends beyond the minimum core-claim setting."

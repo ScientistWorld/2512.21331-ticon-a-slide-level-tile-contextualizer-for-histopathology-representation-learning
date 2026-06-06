@@ -1,6 +1,6 @@
 {
   "experiments": {
-    "catch_tile_classification": {
+    "catch_hoptimus_tile_classification": {
       "results": {
         "tile_encoder_only": {
           "f1_macro": 55.12195347673193,

@@ -13,12 +13,12 @@ The resource constraint is `contextualizer_params_M`: trainable contextualizer p
 The paper reports improvements from contextualized tile embeddings over non-contextual tile encoders on several tile-level pathology benchmarks:
 
 - HEST-Bench gene expression prediction: H-optimus-1 improves from 0.422 PCC to 0.427 PCC with contextualized embeddings.
-- CATCH tile classification: H-optimus-1 improves from 86.2 F1 to 87.6 F1 with contextualized embeddings.
+- CATCH tile classification: H-optimus-1 improves from 86.2 F1 to 87.6 F1, UNI2-h improves from 85.5 F1 to 86.9 F1, and CONCHv1.5 improves from 81.6 F1 to 84.9 F1 with contextualized embeddings.
 - THUNDER tile classification without slide context: CONCHv1.5 improves from 78.7 F1 to 80.5 F1 in the original subset when passed through the isolated contextualizer.
 
 The scaled synthetic benchmark should not copy these numbers as reproduction scores. Instead, it should preserve the same comparison logic: a non-contextual feature baseline, an isolated-tile transformation, and a full-context representation evaluated on the same downstream classifier protocol.
 
-For the minimum core-claim reproduction, the expected target is that the full-context model achieves higher macro-F1 than both the non-contextual baseline and the isolated-tile variant while staying within the fixed parameter and embedding-dimension limits.
+For the minimum core-claim reproduction, the expected target is that the full-context model achieves higher macro-F1 than both the non-contextual baseline and the isolated-tile variant while staying within the fixed parameter and embedding-dimension limits. Additional progress is measured by repeating this comparison across all three fixed encoder views.
 
 ## Evaluation Protocol
 

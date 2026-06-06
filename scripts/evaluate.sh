@@ -27,7 +27,7 @@ cd /home/user
 mkdir -p scoring
 
 INPUT_PATH="${1:-outputs/ticon_embeddings.npz}"
-ENCODER_ID="${2:-0}"
+ENCODER_ID="${2:-all}"
 
 python eval/evaluate_embeddings.py \
   --input "$INPUT_PATH" \
