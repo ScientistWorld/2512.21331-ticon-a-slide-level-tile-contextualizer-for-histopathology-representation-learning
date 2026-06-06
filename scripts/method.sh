@@ -12,7 +12,7 @@ cd /home/user
 
 DATA_PATH="${DATA_PATH:-data/synthetic_ticon.npz}"
 OUTPUT_PATH="${OUTPUT_PATH:-outputs/ticon_embeddings.npz}"
-STEPS="${STEPS:-700}"
+STEPS="${STEPS:-1000}"
 
 if [ ! -f "$DATA_PATH" ]; then
   python data/synthetic_ticon.py --output "$DATA_PATH"

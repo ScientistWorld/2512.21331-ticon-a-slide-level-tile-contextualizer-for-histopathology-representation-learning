@@ -51,9 +51,8 @@ def make_dataset(
     # similar local prototypes, so neighborhood context can resolve ambiguity.
     latent_dim = 16
     pair_proto = rng.normal(size=(2, latent_dim))
-    class_delta = rng.normal(scale=0.35, size=(NUM_CLASSES, latent_dim))
+    class_delta = rng.normal(scale=0.10, size=(NUM_CLASSES, latent_dim))
     class_proto = pair_proto[np.arange(NUM_CLASSES) // 2] + class_delta
-    context_proto = rng.normal(scale=0.8, size=(NUM_CLASSES, latent_dim))
 
     projections = [
         rng.normal(scale=1 / np.sqrt(latent_dim), size=(latent_dim, dim))
@@ -71,26 +70,19 @@ def make_dataset(
     for s in range(total):
         label_grid = _smooth_label_grid(rng, grid_size)
         labels[s] = label_grid.reshape(-1)
-        slide_shift = rng.normal(scale=0.25, size=(latent_dim,))
+        slide_shift = rng.normal(scale=0.10, size=(latent_dim,))
 
         for y in range(grid_size):
             for x in range(grid_size):
                 idx = y * grid_size + x
                 cls = label_grid[y, x]
-                y0, y1 = max(0, y - 1), min(grid_size, y + 2)
-                x0, x1 = max(0, x - 1), min(grid_size, x + 2)
-                neighborhood = label_grid[y0:y1, x0:x1].reshape(-1)
-                counts = np.bincount(neighborhood, minlength=NUM_CLASSES).astype(np.float32)
-                counts /= counts.sum()
-
                 latent = (
                     class_proto[cls]
-                    + 0.55 * counts @ context_proto
                     + slide_shift
-                    + rng.normal(scale=0.45, size=(latent_dim,))
+                    + rng.normal(scale=0.75, size=(latent_dim,))
                 )
                 for e, (proj, offset) in enumerate(zip(projections, encoder_offsets)):
-                    noise = rng.normal(scale=0.18 + 0.04 * e, size=(proj.shape[1],))
+                    noise = rng.normal(scale=0.42 + 0.06 * e, size=(proj.shape[1],))
                     features[e][s, idx] = latent @ proj + offset + noise
 
     split = np.array(

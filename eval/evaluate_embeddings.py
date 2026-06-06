@@ -44,10 +44,10 @@ def flatten_split(arr: np.ndarray, labels: np.ndarray, split: np.ndarray, name: 
     return arr[mask].reshape(-1, arr.shape[-1]), labels[mask].reshape(-1)
 
 
-def score_feature_set(data: np.lib.npyio.NpzFile, key: str) -> dict[str, float]:
+def score_feature_set(data: np.lib.npyio.NpzFile, keys: tuple[str, ...]) -> dict[str, float]:
     labels = data["labels"]
     split = data["split"]
-    x = data[key]
+    x = np.concatenate([data[key] for key in keys], axis=-1)
     train_x, train_y = flatten_split(x, labels, split, "train")
     val_x, val_y = flatten_split(x, labels, split, "val")
     test_x, test_y = flatten_split(x, labels, split, "test")
@@ -76,19 +76,20 @@ def main() -> None:
     data = np.load(args.input)
     encoder_id = args.encoder_id
     results = {}
-    baseline = score_feature_set(data, f"baseline_{encoder_id}")
+    baseline_key = f"baseline_{encoder_id}"
+    baseline = score_feature_set(data, (baseline_key,))
     results["tile_encoder_only"] = {
         "f1_macro": baseline["f1_macro"],
         "contextualizer_params_M": 0.0,
     }
     if f"isolated_{encoder_id}" in data:
-        iso = score_feature_set(data, f"isolated_{encoder_id}")
+        iso = score_feature_set(data, (baseline_key, f"isolated_{encoder_id}"))
         results["ticon_isolated"] = {
             "f1_macro": iso["f1_macro"],
             "contextualizer_params_M": float(data["param_count_M"]),
         }
     if f"contextual_{encoder_id}" in data:
-        ctx = score_feature_set(data, f"contextual_{encoder_id}")
+        ctx = score_feature_set(data, (baseline_key, f"contextual_{encoder_id}"))
         results["ticon_contextual"] = {
             "f1_macro": ctx["f1_macro"],
             "contextualizer_params_M": float(data["param_count_M"]),
