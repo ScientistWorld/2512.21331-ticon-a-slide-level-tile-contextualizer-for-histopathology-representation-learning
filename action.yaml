@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Expanded CPU test run: rerun scaled TICON/OFMM and evaluate all three synthetic encoder views as CATCH-style experiments. Goal: check whether the contextual gain extends beyond the minimum core-claim setting."
+milestone: core_claim_plus
+notes: "Longer 1500-step CPU test run using the same TICON/OFMM procedure. Goal: see whether the mixed CONCH-style encoder view improves while preserving the two successful context-gain settings."
