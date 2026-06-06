@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: ""
+notes: "Deterministic complementary 50/50 split of the original benchmark test slides; same 2 scored metrics per train/test slice; scripts written, scores produced later."
