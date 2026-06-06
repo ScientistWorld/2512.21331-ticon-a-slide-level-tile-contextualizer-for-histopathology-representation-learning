@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "Continuation audit CPU test: run scripts/evaluate.sh standalone on the existing TICON artifact inside the container, then validate scores before restoring core_claim."
+notes: "Regenerate complete scores after fixing run/reproduce scripts to include the TICON_ind single-target ablation required by TARGETS.md."
