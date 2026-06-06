@@ -25,4 +25,4 @@
 - The method preserves the paper's computational steps at reduced scale: multi-view masked feature modeling, encoder-specific projectors, shared contextual transformer, cross-decoder, partial prediction, and multi-target cosine reconstruction.
 
 ## Stop Justification
-- Completed at milestone `core_claim`. The environment is packaged and validated; higher milestones are not claimed because two additional encoder views have mixed full-context results.
+- Completed at milestone `core_claim`.
