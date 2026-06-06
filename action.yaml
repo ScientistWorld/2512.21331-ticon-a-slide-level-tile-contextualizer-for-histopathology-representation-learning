@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: ""
+notes: "Improvements: added balanced_accuracy and worst_class_recall to train/test split scoring, documented all active metric definitions, and wrote DESIGN_NOTES.md. Notes: no score stubs present; bash syntax checks passed; runner should watch for class-level metric saturation on small splits."
