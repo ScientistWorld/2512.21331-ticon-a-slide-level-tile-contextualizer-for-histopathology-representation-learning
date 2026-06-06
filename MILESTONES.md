@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -13,6 +13,11 @@
 - CPU audit job `b989339f-318` succeeded and verified standalone evaluation inside the container.
 - The job exposed that the audit-only scoring path omitted `ticon_ind_contextual`, which is listed as an ablation target.
 - Updated `scripts/run.sh` and `scripts/reproduce.sh` so complete scoring includes both the main TICON results and the single-target TICON_ind ablation.
+
+### [2026-06-06 12:40] - core_claim
+- CPU rescore job `4bfadffe-ed5` succeeded and reran the fixed scoring path inside the container.
+- `scoring/scores.json` now covers every target experiment with `tile_encoder_only`, `ticon_isolated`, `ticon_contextual`, and `ticon_ind_contextual`.
+- `python validate.py --compare` passed, restoring the milestone to `core_claim`.
 
 ### [2026-06-06 00:00] - core_claim
 - Validated the scaled TICON/OFMM implementation end to end with `python validate.py --compare`.

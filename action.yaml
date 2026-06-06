@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: method_runs
-notes: "Regenerate complete scores after fixing run/reproduce scripts to include the TICON_ind single-target ablation required by TARGETS.md."
+action: done
+milestone: core_claim
+notes: "CPU rescore job 4bfadffe-ed5 passed with complete target coverage, including the TICON_ind constraint ablation. Core claim is restored; higher milestones are not claimed because two additional encoder views remain mixed."
