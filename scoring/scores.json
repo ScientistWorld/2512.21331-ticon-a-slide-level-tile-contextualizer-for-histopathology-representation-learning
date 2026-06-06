@@ -7,11 +7,11 @@
           "contextualizer_params_M": 0.0
         },
         "ticon_isolated": {
-          "f1_macro": 54.81209782090809,
+          "f1_macro": 55.203550371042496,
           "contextualizer_params_M": 0.42081600427627563
         },
         "ticon_contextual": {
-          "f1_macro": 55.978354197056554,
+          "f1_macro": 55.5248527855839,
           "contextualizer_params_M": 0.42081600427627563
         }
       }
@@ -23,11 +23,11 @@
           "contextualizer_params_M": 0.0
         },
         "ticon_isolated": {
-          "f1_macro": 56.26073210240485,
+          "f1_macro": 56.41029222209731,
           "contextualizer_params_M": 0.42081600427627563
         },
         "ticon_contextual": {
-          "f1_macro": 56.95828998008318,
+          "f1_macro": 57.1164618960813,
           "contextualizer_params_M": 0.42081600427627563
         }
       }
@@ -39,11 +39,11 @@
           "contextualizer_params_M": 0.0
         },
         "ticon_isolated": {
-          "f1_macro": 57.09706998625468,
+          "f1_macro": 57.24026650620677,
           "contextualizer_params_M": 0.42081600427627563
         },
         "ticon_contextual": {
-          "f1_macro": 56.14119616005434,
+          "f1_macro": 56.17496307311607,
           "contextualizer_params_M": 0.42081600427627563
         }
       }
