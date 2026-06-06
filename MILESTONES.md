@@ -33,4 +33,4 @@
 - Stopped at `core_claim_plus` because further benchmark or hyperparameter tuning would risk optimizing around the synthetic substitute rather than improving the reproduced method.
 
 ## Stop Justification
-Reached `core_claim_plus`: the actual scaled TICON/OFMM algorithm runs end to end, the benchmark is non-trivial, validation passes, and the full-context representation improves over both the fixed tile encoder and isolated contextualizer on the minimum setting plus one additional encoder view. A longer same-procedure run did not resolve the third mixed view, so the final package documents that limitation instead of tuning the synthetic benchmark around it.
+- Completed at milestone `core_claim_plus`.
