@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Retry fixed-evaluator verification plus TICON_ind ablation after removing unsupported ticon_ind_isolated rows from scores.json."
+notes: "Run a longer 3000-step fixed-evaluator TICON + TICON_ind retry to test whether additional training restores multi-view core_claim_plus."

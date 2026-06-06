@@ -26,5 +26,10 @@
 - Job `0f992985-22d` ran the fixed-evaluator training and ablation path but failed validation because it emitted an unsupported `ticon_ind_isolated` method.
 - Patched the ablation evaluation path to skip isolated single-target rows and resubmit only paper-backed `ticon_ind_contextual` scores.
 
+### [2026-06-06 00:00] - core_claim
+- Job `1ca78da4-123` passed validation under the fixed evaluator and supports the core claim on the H-optimus-style setting.
+- UNI2-style and CONCH-style full-context results did not beat their baselines, so `core_claim_plus` is not restored yet.
+- Increased the default omni and single-target training length from 1500 to 3000 steps for a targeted retry without changing the paper algorithm.
+
 ## Stop Justification
 - Active continuation: fixed evaluator integrity issue and submitted a verification/ablation job.

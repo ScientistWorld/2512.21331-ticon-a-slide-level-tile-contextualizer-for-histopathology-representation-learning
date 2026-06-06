@@ -18,13 +18,13 @@ mkdir -p outputs checkpoints scoring
 bash scripts/download.sh
 rm -f scoring/scores.json
 
-STEPS="${STEPS:-1500}" bash scripts/method.sh
+STEPS="${STEPS:-3000}" bash scripts/method.sh
 
 python method/train_ticon.py \
   --data data/synthetic_ticon.npz \
   --output outputs/ticon_single_target_embeddings.npz \
   --checkpoint checkpoints/ticon_single_target_scaled.pt \
-  --steps "${SINGLE_TARGET_STEPS:-1500}" \
+  --steps "${SINGLE_TARGET_STEPS:-3000}" \
   --single-target
 
 CONTEXTUAL_NAME=ticon_ind_contextual \
