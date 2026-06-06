@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Regenerate validated 1500-step fixed-evaluator TICON + TICON_ind scores after the 3000-step retry failed to improve the milestone."
+notes: "Finalized at core_claim: fixed-evaluator 1500-step scores validate the central contextualization claim on the H-optimus-style setting; broader fixed-evaluator rows remain mixed."

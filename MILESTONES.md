@@ -35,5 +35,10 @@
 - Job `b453f80a-905` completed the 3000-step retry and passed validation, but the longer run reduced H and UNI2 full-context performance below their tile baselines.
 - Restored the default run length to the validated 1500-step configuration and prepared a regeneration job so `scoring/scores.json` again reflects the supported core claim.
 
+### [2026-06-06 00:00] - core_claim
+- Job `0482cf66-b37` regenerated the validated 1500-step fixed-evaluator scores and passed `python validate.py --compare`.
+- Final supported result remains `core_claim`: full-context TICON improves over both the tile baseline and isolated inference on the H-optimus-style setting, with the contextualizer parameter constraint recorded.
+- `core_claim_plus` is not restored because the fixed-evaluator UNI2-style and CONCH-style full-context rows do not beat their tile baselines.
+
 ## Stop Justification
-- Active continuation: fixed evaluator integrity issue and submitted a verification/ablation job.
+- Finalized at `core_claim`. The paper method runs end to end, evaluation is independent and validated, and the strongest fixed-evaluator artifact supports the central contextualization claim on one non-trivial setting.
