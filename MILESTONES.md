@@ -26,4 +26,11 @@
 - The CONCH-style setting remains mixed: isolated TICON reached 57.10 macro-F1, while full-context TICON reached 56.14 against a 56.26 baseline.
 - Prepared one longer same-procedure training run to test whether the remaining mixed setting is an optimization issue.
 
+### [2026-06-06 13:10] - core_claim_plus
+- Fourth job completed a longer 1500-step same-procedure run and validation passed.
+- Full-context TICON still beat both alternatives on two settings: H-optimus-style 55.52 vs 55.12 baseline and 55.20 isolated, and UNI2-style 57.12 vs 56.90 baseline and 56.41 isolated.
+- The CONCH-style setting stayed mixed after more training: isolated TICON reached 57.24 macro-F1, while full-context TICON reached 56.17 against a 56.26 baseline.
+- Stopped at `core_claim_plus` because further benchmark or hyperparameter tuning would risk optimizing around the synthetic substitute rather than improving the reproduced method.
+
 ## Stop Justification
+Reached `core_claim_plus`: the actual scaled TICON/OFMM algorithm runs end to end, the benchmark is non-trivial, validation passes, and the full-context representation improves over both the fixed tile encoder and isolated contextualizer on the minimum setting plus one additional encoder view. A longer same-procedure run did not resolve the third mixed view, so the final package documents that limitation instead of tuning the synthetic benchmark around it.
