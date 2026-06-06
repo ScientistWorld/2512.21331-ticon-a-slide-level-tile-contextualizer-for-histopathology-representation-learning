@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
+
+### [2026-06-06 00:00] - method_runs
+- Continuation audit reset the active milestone one level below the previous claim.
+- Local code audit found a faithful scaled TICON/OFMM implementation and independent evaluator, but standalone evaluation needs the container Python environment because login Python lacks NumPy.
+- Prepared a CPU test job to verify `scripts/evaluate.sh` and `validate.py --compare` inside the captured container before restoring `core_claim`.
 
 ### [2026-06-06 00:00] - core_claim
 - Validated the scaled TICON/OFMM implementation end to end with `python validate.py --compare`.

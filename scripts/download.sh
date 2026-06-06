@@ -13,8 +13,8 @@
 # Estimated disk usage after generation: <1 GB
 #
 # This reproduction uses deterministic synthetic feature grids, so there are
-# no external dataset or model downloads. The generated file is tracked as a
-# reproducible workspace-local data artifact.
+# no external dataset or model downloads. The generated file is reproducible
+# from tracked code and is regenerated here when absent.
 
 set -e
 

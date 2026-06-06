@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Scaled TICON/OFMM reproduction is packaged and validated. Core claim is supported on the H-optimus-style synthetic encoder view; higher milestones are not claimed due mixed additional-view results."
+action: submit
+gpus: 0
+test: true
+milestone: method_runs
+notes: "Continuation audit CPU test: run scripts/evaluate.sh standalone on the existing TICON artifact inside the container, then validate scores before restoring core_claim."
