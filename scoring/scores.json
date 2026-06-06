@@ -7,11 +7,19 @@
           "contextualizer_params_M": 0.0
         },
         "ticon_isolated": {
-          "f1_macro": 55.203550371042496,
+          "f1_macro": 54.42908071752992,
           "contextualizer_params_M": 0.42081600427627563
         },
         "ticon_contextual": {
-          "f1_macro": 55.5248527855839,
+          "f1_macro": 55.913723515884705,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_ind_isolated": {
+          "f1_macro": 54.64110457969166,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_ind_contextual": {
+          "f1_macro": 55.64517955603745,
           "contextualizer_params_M": 0.42081600427627563
         }
       }
@@ -23,11 +31,19 @@
           "contextualizer_params_M": 0.0
         },
         "ticon_isolated": {
-          "f1_macro": 56.41029222209731,
+          "f1_macro": 56.444432958884946,
           "contextualizer_params_M": 0.42081600427627563
         },
         "ticon_contextual": {
-          "f1_macro": 57.1164618960813,
+          "f1_macro": 56.6864216175003,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_ind_isolated": {
+          "f1_macro": 56.76823235636568,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_ind_contextual": {
+          "f1_macro": 56.71706380874062,
           "contextualizer_params_M": 0.42081600427627563
         }
       }
@@ -39,11 +55,19 @@
           "contextualizer_params_M": 0.0
         },
         "ticon_isolated": {
-          "f1_macro": 57.24026650620677,
+          "f1_macro": 57.60569110099403,
           "contextualizer_params_M": 0.42081600427627563
         },
         "ticon_contextual": {
-          "f1_macro": 56.17496307311607,
+          "f1_macro": 55.9272524464115,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_ind_isolated": {
+          "f1_macro": 57.395862451025856,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_ind_contextual": {
+          "f1_macro": 56.098135250357274,
           "contextualizer_params_M": 0.42081600427627563
         }
       }
