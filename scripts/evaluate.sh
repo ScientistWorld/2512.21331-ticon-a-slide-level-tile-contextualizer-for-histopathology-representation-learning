@@ -26,5 +26,10 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+INPUT_PATH="${1:-outputs/ticon_embeddings.npz}"
+ENCODER_ID="${2:-0}"
+
+python eval/evaluate_embeddings.py \
+  --input "$INPUT_PATH" \
+  --encoder-id "$ENCODER_ID" \
+  --scores scoring/scores.json

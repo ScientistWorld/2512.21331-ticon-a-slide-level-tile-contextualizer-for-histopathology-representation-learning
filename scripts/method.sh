@@ -10,5 +10,18 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+DATA_PATH="${DATA_PATH:-data/synthetic_ticon.npz}"
+OUTPUT_PATH="${OUTPUT_PATH:-outputs/ticon_embeddings.npz}"
+STEPS="${STEPS:-700}"
+
+if [ ! -f "$DATA_PATH" ]; then
+  python data/synthetic_ticon.py --output "$DATA_PATH"
+fi
+
+python method/train_ticon.py \
+  --data "$DATA_PATH" \
+  --output "$OUTPUT_PATH" \
+  --checkpoint checkpoints/ticon_scaled.pt \
+  --steps "$STEPS"
+
+bash scripts/evaluate.sh "$OUTPUT_PATH"

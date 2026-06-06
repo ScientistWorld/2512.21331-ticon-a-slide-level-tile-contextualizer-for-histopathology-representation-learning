@@ -17,4 +17,12 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+DATA_PATH="${1:-data/synthetic_ticon.npz}"
+OUTPUT_PATH="${2:-outputs/baseline_embeddings.npz}"
+
+if [ ! -f "$DATA_PATH" ]; then
+  python data/synthetic_ticon.py --output "$DATA_PATH"
+fi
+
+python baseline/export_baseline.py --data "$DATA_PATH" --output "$OUTPUT_PATH"
+bash scripts/evaluate.sh "$OUTPUT_PATH"
