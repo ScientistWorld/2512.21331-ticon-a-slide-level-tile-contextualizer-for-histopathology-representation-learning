@@ -35,4 +35,4 @@
 - The workspace remains a minimum scaled synthetic reproduction: the H-optimus-style view supports the core claim, while the other two scored views are documented as incomplete for higher milestones.
 
 ## Stop Justification
-- Final verification completed at milestone `core_claim`; the gym is usable with documented synthetic-data and partial multi-view limitations.
+- Completed at milestone `core_claim`.
