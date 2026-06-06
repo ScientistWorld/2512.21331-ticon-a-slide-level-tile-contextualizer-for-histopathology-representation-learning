@@ -31,5 +31,9 @@
 - UNI2-style and CONCH-style full-context results did not beat their baselines, so `core_claim_plus` is not restored yet.
 - Increased the default omni and single-target training length from 1500 to 3000 steps for a targeted retry without changing the paper algorithm.
 
+### [2026-06-06 00:00] - core_claim
+- Job `b453f80a-905` completed the 3000-step retry and passed validation, but the longer run reduced H and UNI2 full-context performance below their tile baselines.
+- Restored the default run length to the validated 1500-step configuration and prepared a regeneration job so `scoring/scores.json` again reflects the supported core claim.
+
 ## Stop Justification
 - Active continuation: fixed evaluator integrity issue and submitted a verification/ablation job.

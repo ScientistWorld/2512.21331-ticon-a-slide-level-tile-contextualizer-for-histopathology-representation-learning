@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run a longer 3000-step fixed-evaluator TICON + TICON_ind retry to test whether additional training restores multi-view core_claim_plus."
+notes: "Regenerate validated 1500-step fixed-evaluator TICON + TICON_ind scores after the 3000-step retry failed to improve the milestone."
