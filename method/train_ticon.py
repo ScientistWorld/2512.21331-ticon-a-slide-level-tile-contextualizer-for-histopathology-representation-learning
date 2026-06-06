@@ -89,8 +89,14 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--model-dim", type=int, default=96)
     parser.add_argument("--depth", type=int, default=3)
+    parser.add_argument("--decoder-depth", type=int, default=1)
+    parser.add_argument("--heads", type=int, default=4)
+    parser.add_argument("--mask-ratio", type=float, default=0.75)
+    parser.add_argument("--prediction-ratio", type=float, default=0.25)
+    parser.add_argument("--warmup-steps", type=int, default=None)
     parser.add_argument("--single-target", action="store_true")
     args = parser.parse_args()
+    warmup_steps = args.steps // 10 if args.warmup_steps is None else args.warmup_steps
 
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
@@ -99,7 +105,15 @@ def main() -> None:
     train_ds = FeatureGridDataset(args.data, "train")
     loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, collate_fn=collate, drop_last=True)
     dims = load_encoder_dims(args.data)
-    config = TiconConfig(encoder_dims=dims, model_dim=args.model_dim, depth=args.depth)
+    config = TiconConfig(
+        encoder_dims=dims,
+        model_dim=args.model_dim,
+        depth=args.depth,
+        decoder_depth=args.decoder_depth,
+        heads=args.heads,
+        mask_ratio=args.mask_ratio,
+        prediction_ratio=args.prediction_ratio,
+    )
     model = TICON(config).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95), weight_decay=0.05)
 
@@ -110,6 +124,10 @@ def main() -> None:
     step = 0
     while step < args.steps:
         for features, _labels in loader:
+            if warmup_steps > 0:
+                lr = args.lr * min(1.0, (step + 1) / warmup_steps)
+                for group in opt.param_groups:
+                    group["lr"] = lr
             features = [x.to(device) for x in features]
             batch_coords = coords.expand(features[0].shape[0], -1, -1)
             encoder_id = int(torch.randint(len(features), (1,), generator=rng, device=device).item())
@@ -125,7 +143,12 @@ def main() -> None:
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             if step % 50 == 0 or step == args.steps - 1:
-                record = {"step": step, "loss": float(loss.detach().cpu()), **stats}
+                record = {
+                    "step": step,
+                    "loss": float(loss.detach().cpu()),
+                    "lr": float(opt.param_groups[0]["lr"]),
+                    **stats,
+                }
                 print(json.dumps(record), flush=True)
                 history.append(record)
             step += 1
@@ -133,7 +156,12 @@ def main() -> None:
                 break
 
     args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"model": model.state_dict(), "config": config.__dict__, "history": history}, args.checkpoint)
+    train_args = vars(args).copy()
+    train_args["warmup_steps"] = warmup_steps
+    torch.save(
+        {"model": model.state_dict(), "config": config.__dict__, "history": history, "train_args": train_args},
+        args.checkpoint,
+    )
     export_embeddings(model, args.data, args.output, device)
 
 

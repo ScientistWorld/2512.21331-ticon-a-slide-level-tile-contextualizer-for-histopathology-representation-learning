@@ -10,6 +10,8 @@
 - `python validate.py --compare` passes in the compute container for the final fixed-evaluator scoring file.
 - Continuation audit fixed an evaluator integrity issue: evaluation now loads labels, splits, and base tile features from the fixed benchmark data instead of trusting submitted artifacts.
 - Added a single-target masked-modeling ablation path corresponding to the paper's TICON_ind comparison; it is scored through the same independent evaluator.
+- The trainer now exposes the paper-critical masking, prediction, attention-head, decoder-depth, and warmup controls; by default the scaled run uses a 10% learning-rate warmup, matching the paper's warmup schedule in proportion.
+- `scripts/run.sh` now regenerates method artifacts in the compute container instead of rescoring ignored local outputs.
 
 ## Results
 
@@ -19,6 +21,7 @@
 - The same verified run does not restore `core_claim_plus`: UNI2-style full-context TICON reaches 56.69 versus a 56.90 baseline, and CONCH-style full-context TICON reaches 55.93 versus a 56.26 baseline and 57.61 isolated TICON.
 - Longer fixed-evaluator job `b453f80a-905` completed successfully but did not improve the milestone: at 3000 steps full-context TICON scores 55.05 on H, 56.47 on UNI2, and 56.36 on CONCH, leaving H and UNI2 below the fixed tile baseline. The default reproduction has been restored to the validated 1500-step setting.
 - Regeneration job `0482cf66-b37` restored the 1500-step score artifact and passed validation. Final fixed-evaluator scores are H-optimus-style baseline 55.12, isolated 54.43, contextual 55.91, TICON_ind 55.65; UNI2-style baseline 56.90, isolated 56.44, contextual 56.69, TICON_ind 56.72; CONCH-style baseline 56.26, isolated 57.61, contextual 55.93, TICON_ind 56.10.
+- Current iteration prepares a fresh compute-node run that retrains the omni TICON and single-target ablation from scratch with the newly exposed warmup/configuration controls. The milestone is not raised until that job completes and its scores are inspected.
 - First submitted job ran end to end and wrote `scoring/scores.json`, but the result did not support the claim: non-contextual baseline reached 95.08 macro-F1, isolated TICON reached 94.53, and full-context TICON reached 91.08. This fails the synthetic-difficulty requirement because the baseline is above 95% and context hurts.
 - Second submitted job ran the revised task end to end and supports the core claim on the minimum setting: non-contextual baseline reached 55.12 macro-F1, isolated TICON reached 54.81, and full-context TICON reached 55.98. The baseline is non-trivial and full slide context is better than both alternatives.
 - Third submitted job expanded scoring to all three encoder views. Full-context TICON also beats both alternatives on the UNI2-style view: 56.96 macro-F1 vs 56.90 for the fixed tile encoder and 56.26 for isolated TICON. The CONCH-style view is mixed: isolated TICON improves to 57.10, while full-context TICON reaches 56.14 against a 56.26 baseline.
@@ -34,6 +37,7 @@
 
 - The original TCGA WSI pretraining corpus and feature extraction from H-optimus-1, UNI2-h, and CONCHv1.5 are too large and partly gated for this reproduction environment.
 - Local login Python lacks NumPy, so full validation is deferred to the captured container setup rather than installing packages ad hoc on the login node.
+- The inherited workspace has unrelated tracked root-file anomalies (`README.md`, `manifest.json`, and deleted `trajectory/` logs). They are not part of the reproduction code path and were left untouched.
 - The first synthetic dataset was too easy and evaluation used contextual embeddings alone. The revised dataset reduces per-tile class signal and the evaluator now concatenates original and contextualized embeddings for TICON tile-level scoring, matching the paper's tile-task protocol.
 - The final CONCH-style synthetic view favors isolated TICON over full-context TICON; this is documented as a reproduction limitation rather than hidden.
 - Continuation audit found that the old evaluator trusted labels and splits embedded in the method artifact. This has been fixed and the final scoring rerun passed in the compute container.

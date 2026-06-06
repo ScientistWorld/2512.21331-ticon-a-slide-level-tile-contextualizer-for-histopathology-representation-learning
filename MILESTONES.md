@@ -24,5 +24,7 @@
 - Final fixed-evaluator scores support the core claim on the H-optimus-style synthetic encoder view: full-context TICON reaches 55.91 macro-F1 versus 55.12 for the fixed tile-encoder baseline and 54.43 for isolated TICON.
 - The method preserves the paper's computational steps at reduced scale: multi-view masked feature modeling, encoder-specific projectors, shared contextual transformer, cross-decoder, partial prediction, and multi-target cosine reconstruction.
 
-## Stop Justification
-- Completed at milestone `core_claim`.
+### [2026-06-06 13:15] - core_claim
+- Added proportional learning-rate warmup and exposed masking, prediction, attention-head, and decoder-depth controls in the scaled trainer.
+- Replaced the audit-only compute entry point with a real `scripts/run.sh` that regenerates the omni TICON and TICON_ind artifacts before evaluation.
+- Submitting a CPU test-node run to verify the updated reproduction path; no higher milestone is claimed before seeing the job result.

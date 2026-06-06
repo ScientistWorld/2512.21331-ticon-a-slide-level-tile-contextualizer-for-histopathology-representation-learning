@@ -26,12 +26,28 @@ rm -f scoring/scores.json
 
 bash scripts/method.sh
 
-python method/train_ticon.py \
+SINGLE_TARGET_ARGS=(
   --data data/synthetic_ticon.npz \
   --output outputs/ticon_single_target_embeddings.npz \
   --checkpoint checkpoints/ticon_single_target_scaled.pt \
   --steps "${SINGLE_TARGET_STEPS:-1500}" \
+  --batch-size "${BATCH_SIZE:-48}" \
+  --lr "${LR:-2e-4}" \
+  --seed "${SINGLE_TARGET_SEED:-13}" \
+  --model-dim "${MODEL_DIM:-96}" \
+  --depth "${DEPTH:-3}" \
+  --decoder-depth "${DECODER_DEPTH:-1}" \
+  --heads "${HEADS:-4}" \
+  --mask-ratio "${MASK_RATIO:-0.75}" \
+  --prediction-ratio "${PREDICTION_RATIO:-0.25}" \
   --single-target
+)
+
+if [ -n "${SINGLE_TARGET_WARMUP_STEPS:-${WARMUP_STEPS:-}}" ]; then
+  SINGLE_TARGET_ARGS+=(--warmup-steps "${SINGLE_TARGET_WARMUP_STEPS:-${WARMUP_STEPS}}")
+fi
+
+python method/train_ticon.py "${SINGLE_TARGET_ARGS[@]}"
 
 CONTEXTUAL_NAME=ticon_ind_contextual \
 ISOLATED_NAME=__skip__ \

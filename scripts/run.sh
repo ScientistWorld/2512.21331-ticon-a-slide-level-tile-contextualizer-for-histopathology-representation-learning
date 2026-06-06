@@ -1,23 +1,19 @@
 #!/bin/bash
-# Compute-job entry point for lightweight scoring-contract validation.
+# Compute-job entry point for the current reproduction.
 
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-mkdir -p scoring
+mkdir -p outputs checkpoints scoring
 rm -f scoring/scores.json scoring/scores_train.json scoring/scores_test.json
 
-bash scripts/evaluate.sh outputs/ticon_embeddings.npz
-
-CONTEXTUAL_NAME=ticon_ind_contextual \
-ISOLATED_NAME=__skip__ \
-MERGE_FLAG=1 \
-BASELINE_FLAG=0 \
-  bash scripts/evaluate.sh outputs/ticon_single_target_embeddings.npz
-
-python validate.py --compare
+# Regenerate both paper-method artifacts inside the container so scores do not
+# depend on ignored local outputs.
+STEPS="${STEPS:-1500}" \
+SINGLE_TARGET_STEPS="${SINGLE_TARGET_STEPS:-1500}" \
+  bash scripts/reproduce.sh
 
 bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh
