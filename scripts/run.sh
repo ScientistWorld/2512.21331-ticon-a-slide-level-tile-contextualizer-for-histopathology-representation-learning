@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compute-job entry point for train/test split scoring.
+# Compute-job entry point for lightweight scoring-contract validation.
 
 set -euo pipefail
 
@@ -7,7 +7,17 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 mkdir -p scoring
-rm -f scoring/scores_train.json scoring/scores_test.json
+rm -f scoring/scores.json scoring/scores_train.json scoring/scores_test.json
+
+bash scripts/evaluate.sh outputs/ticon_embeddings.npz
+
+CONTEXTUAL_NAME=ticon_ind_contextual \
+ISOLATED_NAME=__skip__ \
+MERGE_FLAG=1 \
+BASELINE_FLAG=0 \
+  bash scripts/evaluate.sh outputs/ticon_single_target_embeddings.npz
+
+python validate.py --compare
 
 bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh

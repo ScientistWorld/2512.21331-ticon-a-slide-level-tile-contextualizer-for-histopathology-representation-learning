@@ -25,6 +25,17 @@ def macro_f1(y_true: np.ndarray, y_pred: np.ndarray, num_classes: int) -> float:
     return float(np.mean(scores))
 
 
+def class_recall_stats(y_true: np.ndarray, y_pred: np.ndarray, num_classes: int) -> dict[str, float]:
+    recalls = []
+    for cls in range(num_classes):
+        mask = y_true == cls
+        recalls.append(0.0 if not np.any(mask) else float(np.mean(y_pred[mask] == cls)))
+    return {
+        "balanced_accuracy": 100.0 * float(np.mean(recalls)),
+        "worst_class_recall": 100.0 * float(np.min(recalls)),
+    }
+
+
 def knn_predict(train_x: np.ndarray, train_y: np.ndarray, test_x: np.ndarray, k: int) -> np.ndarray:
     train_x = l2_normalize(train_x)
     test_x = l2_normalize(test_x)
@@ -61,11 +72,13 @@ def score_feature_set(
         if score > best_val:
             best_k, best_val = k, score
     test_pred = knn_predict(train_x, train_y, test_x, best_k)
-    return {
+    metrics = {
         "f1_macro": 100.0 * macro_f1(test_y, test_pred, num_classes),
         "selected_k": float(best_k),
         "val_f1_macro": 100.0 * best_val,
     }
+    metrics.update(class_recall_stats(test_y, test_pred, num_classes))
+    return metrics
 
 
 EXPERIMENT_BY_ENCODER = {
@@ -113,6 +126,8 @@ def score_encoder(
         baseline_score = score_feature_set(labels, split, (baseline,))
         results["tile_encoder_only"] = {
             "f1_macro": baseline_score["f1_macro"],
+            "balanced_accuracy": baseline_score["balanced_accuracy"],
+            "worst_class_recall": baseline_score["worst_class_recall"],
             "contextualizer_params_M": 0.0,
         }
     if isolated_name != "__skip__" and f"isolated_{encoder_id}" in artifact:
@@ -120,6 +135,8 @@ def score_encoder(
         iso = score_feature_set(labels, split, (baseline, isolated))
         results[isolated_name] = {
             "f1_macro": iso["f1_macro"],
+            "balanced_accuracy": iso["balanced_accuracy"],
+            "worst_class_recall": iso["worst_class_recall"],
             "contextualizer_params_M": float(artifact["param_count_M"]),
         }
     if f"contextual_{encoder_id}" in artifact:
@@ -127,6 +144,8 @@ def score_encoder(
         ctx = score_feature_set(labels, split, (baseline, contextual))
         results[contextual_name] = {
             "f1_macro": ctx["f1_macro"],
+            "balanced_accuracy": ctx["balanced_accuracy"],
+            "worst_class_recall": ctx["worst_class_recall"],
             "contextualizer_params_M": float(artifact["param_count_M"]),
         }
     return results

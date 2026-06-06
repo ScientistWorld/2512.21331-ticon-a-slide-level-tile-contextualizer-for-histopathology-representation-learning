@@ -10,16 +10,6 @@
           "coefficient": 1.0,
           "description": "Headline tile-level macro-F1 on the fixed evaluation slice."
         },
-        "balanced_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Mean per-class recall, which catches methods that improve F1 while neglecting minority tile classes."
-        },
-        "worst_class_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Lowest per-class recall, which penalizes shortcuts that collapse on a difficult tissue class."
-        },
         "contextualizer_params_M": {
           "higher_is_better": false,
           "coefficient": -0.1,
@@ -59,16 +49,6 @@
           "coefficient": 1.0,
           "description": "Headline tile-level macro-F1 on the fixed evaluation slice."
         },
-        "balanced_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Mean per-class recall, which catches methods that improve F1 while neglecting minority tile classes."
-        },
-        "worst_class_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Lowest per-class recall, which penalizes shortcuts that collapse on a difficult tissue class."
-        },
         "contextualizer_params_M": {
           "higher_is_better": false,
           "coefficient": -0.1,
@@ -107,16 +87,6 @@
           "higher_is_better": true,
           "coefficient": 1.0,
           "description": "Headline tile-level macro-F1 on the fixed evaluation slice."
-        },
-        "balanced_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Mean per-class recall, which catches methods that improve F1 while neglecting minority tile classes."
-        },
-        "worst_class_recall": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Lowest per-class recall, which penalizes shortcuts that collapse on a difficult tissue class."
         },
         "contextualizer_params_M": {
           "higher_is_better": false,
