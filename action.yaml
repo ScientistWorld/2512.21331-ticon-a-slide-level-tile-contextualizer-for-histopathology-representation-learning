@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Hardening job 2 (diagnostic sweep): job 1 showed a fixed 3x3 mean beats TICON by ~9 F1 on the hidden test. Sweep 4 world variants (tile noise / subtype offset / artifacts) x TICON (6 vs 12 heads, 4k vs 16k steps, untrained) against fixed contextualizers on the dev slice; GPU used for training if available, CPU fallback. Resumable, budgeted to 5.5h."
+notes: "Final hardening check in world E (chosen by the sweep: TICON 50k-b256 64.3 vs best fixed rule 59.1 on dev). Rebuild public artifact, train reference TICON + single-target (12 heads, 50k steps, batch 256, GPU), score test/train, then run_checks: seeds 14/15, weaker (untrained, 10k, no-context), better (D=192; 100k steps last), fixed + generator-aware hand rules, shortcuts incl. cache replay, tampering replays, paired bootstrap. Resumable."
