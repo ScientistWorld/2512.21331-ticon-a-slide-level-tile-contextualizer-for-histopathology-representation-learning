@@ -38,3 +38,4 @@ bash scripts/download.sh
 python validate.py || echo "validate.py reported problems (reference.json results are finalised after this job)"
 
 bash redteam/hardening/run_checks.sh
+bash redteam/hardening/run_better.sh

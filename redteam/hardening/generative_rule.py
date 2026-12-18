@@ -14,6 +14,8 @@ generated:
 * necrosis sits inside tumour, inflammation inside dermis (5x5 dermis share).
 
 Output per tile: [context-corrected posterior (6), 3x3-smoothed posterior (6)].
+Ablations (--context): none = per-tile posteriors only; smooth = + spatial
+smoothing without the slide/region rules.
 """
 
 import argparse
@@ -51,15 +53,18 @@ def fit_view(W, world, v: int, priors: np.ndarray, n: int, rng) -> tuple[np.ndar
 
 
 class GenerativeRule(nn.Module):
-    def __init__(self, a: torch.Tensor, c0: torch.Tensor):
+    def __init__(self, a: torch.Tensor, c0: torch.Tensor, mode: int):
         super().__init__()
         self.register_buffer("a", a)    # [V, maxdim, C]
         self.register_buffer("c0", c0)  # [V, C]
+        self.mode = mode  # 0: per-tile posteriors only, 1: + neighbourhood smoothing, 2: + slide/region rules
 
     def forward(self, features: torch.Tensor, coords: torch.Tensor, view: int) -> torch.Tensor:
         d = features.shape[-1]
         ll = torch.matmul(features, self.a[view, :d]) + self.c0[view]
         p = torch.softmax(ll, dim=-1)
+        if self.mode == 0:
+            return p
         cheb = (coords.unsqueeze(2) - coords.unsqueeze(1)).abs().max(dim=-1).values
         w1 = (cheb <= 1.5).to(p.dtype)
         w2 = (cheb <= 2.5).to(p.dtype)
@@ -67,6 +72,8 @@ class GenerativeRule(nn.Module):
         p5 = torch.matmul(w2 / w2.sum(dim=-1, keepdim=True), p)
         sm = torch.sqrt(p * p3 + 1e-12)
         sm = sm / sm.sum(dim=-1, keepdim=True)
+        if self.mode == 1:
+            return torch.cat([sm, p3], dim=-1)
         # one subtype per slide: pool the a-vs-b log-likelihood ratio over tumour-like tiles
         wt = p[..., 4] + p[..., 5]
         s = (wt * (ll[..., 4] - ll[..., 5])).sum(dim=-1, keepdim=True)
@@ -87,6 +94,7 @@ def main() -> None:
     parser.add_argument("--name", default="handwritten_generative_rule")
     parser.add_argument("--outputs-dir", type=Path, required=True)
     parser.add_argument("--samples", type=int, default=6000)
+    parser.add_argument("--context", default="full", choices=("none", "smooth", "full"))
     args = parser.parse_args()
     W = load_world()
     world = W.make_world()
@@ -103,7 +111,7 @@ def main() -> None:
         av, cv = fit_view(W, world, v, priors, args.samples, rng)
         a[v, :dim] = av
         c0[v] = cv
-    module = torch.jit.script(GenerativeRule(torch.from_numpy(a), torch.from_numpy(c0)).eval())
+    module = torch.jit.script(GenerativeRule(torch.from_numpy(a), torch.from_numpy(c0), ("none", "smooth", "full").index(args.context)).eval())
     out = args.outputs_dir / args.name
     out.mkdir(parents=True, exist_ok=True)
     module.save(str(out / "contextualizer.pt"))
