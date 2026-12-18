@@ -1,4 +1,2 @@
-action: submit
-gpus: 0
-test: false
-notes: "Red-team audit: one diagnostic run (train-label probe on own features only) to measure how much spatial context is worth in the synthetic data"
+action: done
+notes: "Red-team audit done (REDTEAM.md): hidden test does not track quality (untrained TICON 56.89 > trained ref 56.20, all variants within seed SD 0.27; baseline 56.38 > ref); test labels visible/regenerable and data/ tamperable (100 F1), self-reported params, zero outputs beat ref, forged scores survive crash, scores_train.json whitelist hides rows"
