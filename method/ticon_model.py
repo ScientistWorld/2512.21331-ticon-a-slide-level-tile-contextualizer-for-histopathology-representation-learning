@@ -32,7 +32,7 @@ class TiconConfig:
     model_dim: int = 96
     depth: int = 6
     decoder_depth: int = 1
-    heads: int = 6
+    heads: int = 12
     mlp_ratio: float = 4.0
     mask_ratio: float = 0.75
     prediction_ratio: float = 0.25

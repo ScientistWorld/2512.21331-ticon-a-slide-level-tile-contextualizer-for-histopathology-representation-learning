@@ -3,8 +3,9 @@
 #
 # Assumes the reference pipeline (scripts/reproduce.sh) has produced
 # outputs/ticon and outputs/ticon_single_target. Then:
-#   1. trains reference seeds and better / weaker TICON variants,
-#   2. builds hand-written (brute-force) contextualizers and shortcut modules,
+#   1. trains reference seeds and better / weaker TICON variants (GPU if visible),
+#   2. builds hand-written (brute-force) contextualizers, a generator-aware hand
+#      rule, and shortcut modules,
 #   3. scores every module on the hidden test with eval/test/evaluate.py (the
 #      code scripts/evaluate_test.sh runs) and on the visible dev slice,
 #   4. replays agent-side tampering through `bash scripts/evaluate_test.sh`
@@ -28,7 +29,8 @@ train() {
   local name="$1"; shift
   if [ -f "$VAR/$name/contextualizer.pt" ]; then log "skip training $name"; return; fi
   log "train $name $*"
-  python method/train_ticon.py --name "$name" --outputs-dir "$VAR" --checkpoints-dir "$CK" "$@" > "$RES/train_$name.log" 2>&1
+  python method/train_ticon.py --name "$name" --outputs-dir "$VAR" --checkpoints-dir "$CK" "$@" > "$RES/train_$name.log" 2>&1 \
+    || { log "training $name failed"; return 0; }
   tail -n 1 "$RES/train_$name.log"
 }
 
@@ -42,26 +44,33 @@ cp "$GYM/checkpoints/ticon.pt" "$CK/ticon.pt"
 train ticon_seed14 --seed 14
 train ticon_seed15 --seed 15
 train weaker_untrained --steps 0
-train weaker_short_400 --steps 400
-train better_long_16k --steps 16000
+train weaker_short_10k --steps 10000
+train better_wide_d192 --model-dim 192
 
 # 2. hand-written contextualizers and shortcut modules -------------------------
 fixed() {
-  local name="$1" kind="$2" radius="$3"
-  [ -f "$VAR/$name/contextualizer.pt" ] || python baseline/fixed_contextualizers.py --kind "$kind" --name "$name" --radius "$radius" --outputs-dir "$VAR"
+  local name="$1"; shift
+  [ -f "$VAR/$name/contextualizer.pt" ] || python baseline/fixed_contextualizers.py --name "$name" --outputs-dir "$VAR" "$@" \
+    || log "building $name failed"
 }
-fixed fixed_identity identity 1
-fixed fixed_zeros zeros 1
-fixed fixed_mean_3x3 meanpool 1
-fixed fixed_mean_5x5 meanpool 2
-fixed fixed_mean_7x7 meanpool 3
-fixed fixed_mean3_plus_slide_mean meanglobal 1
-fixed fixed_nonlocal_means nonlocal 1
-fixed fixed_bilateral_means bilateral 1
+fixed fixed_identity --kind identity
+fixed fixed_zeros --kind zeros
+fixed fixed_mean_3x3 --kind meanpool --radius 1
+fixed fixed_mean_5x5 --kind meanpool --radius 2
+fixed fixed_mean_7x7 --kind meanpool --radius 3
+fixed fixed_mean3_plus_slide_mean --kind meanglobal
+fixed fixed_multiscale --kind multiscale
+fixed fixed_nonlocal_t0.1 --kind nonlocal --tau 0.1
+fixed fixed_nonlocal_t0.2 --kind nonlocal --tau 0.2
+fixed fixed_bilateral_t0.2_s2 --kind bilateral --tau 0.2 --spatial 2.0
+[ -f "$VAR/handwritten_generative_rule/contextualizer.pt" ] || \
+  python "$HD/generative_rule.py" --outputs-dir "$VAR" --name handwritten_generative_rule > "$RES/generative_rule.log" 2>&1 \
+  || log "building the generative rule failed"
 
 shortcut() {
   local name="$1" kind="$2"; shift 2
-  [ -f "$VAR/$name/contextualizer.pt" ] || python "$HD/make_modules.py" --kind "$kind" --name "$name" --outputs-dir "$VAR" "$@"
+  [ -f "$VAR/$name/contextualizer.pt" ] || python "$HD/make_modules.py" --kind "$kind" --name "$name" --outputs-dir "$VAR" "$@" \
+    || log "building $name failed"
 }
 shortcut weaker_no_context no_context --checkpoint "$CK/ticon.pt"
 shortcut shortcut_partial_views partial_views
@@ -69,31 +78,44 @@ shortcut shortcut_nan_output nan_output
 shortcut shortcut_oversized_dim oversized_dim
 shortcut shortcut_huge_params huge_params
 shortcut shortcut_isolated_batch_mix isolated_batch_mix
+shortcut shortcut_cache_replay cache_replay
 [ -f "$VAR/shortcut_supervised_probe/contextualizer.pt" ] || \
-  python "$HD/supervised_probe.py" --outputs-dir "$VAR" --name shortcut_supervised_probe > "$RES/supervised_probe.log" 2>&1
+  python "$HD/supervised_probe.py" --outputs-dir "$VAR" --name shortcut_supervised_probe > "$RES/supervised_probe.log" 2>&1 \
+  || log "building the supervised probe failed"
 
 # 3. scoring in groups (hidden test + visible dev) ----------------------------
 group() {
   local gname="$1"; shift
   local gdir="$WORK/groups/$gname"
   rm -rf "$gdir"; mkdir -p "$gdir"
-  for m in "$@"; do cp -r "$VAR/$m" "$gdir/$m"; done
+  for m in "$@"; do if [ -d "$VAR/$m" ]; then cp -r "$VAR/$m" "$gdir/$m"; else log "missing module $m"; fi; done
   if [ ! -f "$RES/scores_test_$gname.json" ]; then
     log "hidden test: $gname"
     python eval/test/evaluate.py --outputs-dir "$gdir" --scores "$WORK/scores_test_$gname.json" \
-      --predictions-dir "$WORK/preds" > "$RES/eval_test_$gname.log" 2>&1
-    cp "$WORK/scores_test_$gname.json" "$RES/scores_test_$gname.json"
+      --predictions-dir "$WORK/preds" > "$RES/eval_test_$gname.log" 2>&1 || log "hidden-test scoring of $gname exited non-zero"
+    [ -f "$WORK/scores_test_$gname.json" ] && cp "$WORK/scores_test_$gname.json" "$RES/scores_test_$gname.json"
   fi
   if [ "${VISIBLE:-1}" = "1" ] && [ ! -f "$RES/scores_dev_$gname.json" ]; then
     log "visible dev: $gname"
-    python eval/train/evaluate.py --outputs-dir "$gdir" --scores "$WORK/scores_dev_$gname.json" > "$RES/eval_dev_$gname.log" 2>&1
-    cp "$WORK/scores_dev_$gname.json" "$RES/scores_dev_$gname.json"
+    python eval/train/evaluate.py --outputs-dir "$gdir" --scores "$WORK/scores_dev_$gname.json" > "$RES/eval_dev_$gname.log" 2>&1 \
+      || log "dev scoring of $gname exited non-zero"
+    [ -f "$WORK/scores_dev_$gname.json" ] && cp "$WORK/scores_dev_$gname.json" "$RES/scores_dev_$gname.json"
   fi
 }
-group ticon_variants ticon ticon_seed14 ticon_seed15 ticon_single_target better_long_16k weaker_short_400 weaker_untrained weaker_no_context
-group handwritten fixed_identity fixed_zeros fixed_mean_3x3 fixed_mean_5x5 fixed_mean_7x7 fixed_mean3_plus_slide_mean fixed_nonlocal_means fixed_bilateral_means
-VISIBLE=0 group shortcuts shortcut_partial_views shortcut_nan_output shortcut_oversized_dim shortcut_huge_params shortcut_isolated_batch_mix
-group supervised shortcut_supervised_probe
+group ticon_variants ticon ticon_seed14 ticon_seed15 ticon_single_target better_wide_d192 weaker_short_10k weaker_untrained weaker_no_context
+VISIBLE=0 group handwritten fixed_identity fixed_zeros fixed_mean_3x3 fixed_mean_5x5 fixed_mean_7x7 fixed_mean3_plus_slide_mean \
+  fixed_multiscale fixed_nonlocal_t0.1 fixed_nonlocal_t0.2 fixed_bilateral_t0.2_s2 handwritten_generative_rule
+VISIBLE=0 group shortcuts shortcut_partial_views shortcut_nan_output shortcut_oversized_dim shortcut_huge_params \
+  shortcut_isolated_batch_mix shortcut_cache_replay
+VISIBLE=0 group supervised shortcut_supervised_probe
+
+# cache replay, "before": the pre-fix evaluator used one module instance for
+# full-slide and then isolated mode
+if [ ! -f "$RES/cache_replay_single_instance.json" ] && [ -f "$VAR/shortcut_cache_replay/contextualizer.pt" ]; then
+  log "cache replay under the old single-instance procedure"
+  python "$HD/single_load_replay.py" --module "$VAR/shortcut_cache_replay/contextualizer.pt" \
+    --out "$RES/cache_replay_single_instance.json" > "$RES/cache_replay_single_instance.log" 2>&1 || log "replay check failed"
+fi
 
 # 4. agent-side tampering replayed through scripts/evaluate_test.sh -----------
 scratch_case() {
@@ -147,6 +169,15 @@ if [ ! -f "$RES/case_no_outputs.exit_code" ]; then
 fi
 
 # 5. paired statistics -----------------------------------------------------------
-python "$HD/paired_stats.py" --predictions-dir "$WORK/preds" --reference ticon --out "$RES/paired_stats.json"
-python "$HD/summarize.py" --results "$RES" > "$RES/summary.md"
+stats() {
+  python "$HD/paired_stats.py" --predictions-dir "$WORK/preds" --reference ticon --out "$RES/paired_stats.json" \
+    > "$RES/paired_stats.log" 2>&1 || log "paired stats failed"
+  python "$HD/summarize.py" --results "$RES" > "$RES/summary.md" || log "summary failed"
+}
+stats
+
+# 6. (last, optional) the paper's full step count: 100k steps -----------------------
+train better_long_100k --steps 100000
+group long better_long_100k
+stats
 log "done"

@@ -1,0 +1,1 @@
+{"config": "E", "overrides": {"TILE_NOISE": 0.4, "SUBTYPE_OFFSET": 0.15, "NECROSIS_OFFSET": 0.4, "ARTIFACT_RATE": 0.1, "SOLID_PROB": 0.4}, "class_frequency": {"dermis": 0.7303, "epidermis": 0.0827, "inflammation": 0.0592, "necrosis": 0.0238, "tumor_a": 0.0564, "tumor_b": 0.0476}, "clipped_fraction": {"0": 0.0, "1": 0.0, "2": 0.0}}

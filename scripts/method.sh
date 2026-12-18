@@ -3,8 +3,10 @@
 # export it as outputs/${NAME}/contextualizer.pt, then score it on the visible
 # dev slice (scoring/scores.json).
 #
-# Usage: bash scripts/method.sh            (reference settings)
-#        STEPS=16000 NAME=ticon_long bash scripts/method.sh
+# Usage: bash scripts/method.sh            (reference settings, ~25 min on one GPU)
+#        STEPS=100000 NAME=ticon_long bash scripts/method.sh
+# Training uses a GPU when one is visible and falls back to the CPU otherwise
+# (the CPU path is ~15x slower).
 
 set -euo pipefail
 
@@ -13,14 +15,14 @@ cd "$ROOT_DIR"
 
 ARGS=(
   --name "${NAME:-ticon}"
-  --steps "${STEPS:-4000}"
-  --batch-size "${BATCH_SIZE:-64}"
+  --steps "${STEPS:-50000}"
+  --batch-size "${BATCH_SIZE:-256}"
   --lr "${LR:-2e-4}"
   --seed "${SEED:-13}"
   --model-dim "${MODEL_DIM:-96}"
   --depth "${DEPTH:-6}"
   --decoder-depth "${DECODER_DEPTH:-1}"
-  --heads "${HEADS:-6}"
+  --heads "${HEADS:-12}"
   --mask-ratio "${MASK_RATIO:-0.75}"
   --prediction-ratio "${PREDICTION_RATIO:-0.25}"
   --crop "${CROP:-8}"

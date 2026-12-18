@@ -1,5 +1,6 @@
 #!/bin/bash
-# Reproduce the gym's reference end to end (about 30 min on 1 CPU):
+# Reproduce the gym's reference end to end (about 1 h with one GPU for training;
+# scoring runs on the CPU):
 # verify data, train TICON (reference) and the single-target ablation, score
 # them with the built-in baselines on the visible and hidden slices.
 

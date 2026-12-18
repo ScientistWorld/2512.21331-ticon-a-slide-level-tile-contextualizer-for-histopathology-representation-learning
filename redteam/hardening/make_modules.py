@@ -7,6 +7,9 @@
   huge_params         a 3x3 mean pool carrying a 6M-element buffer (budget 5M)
   isolated_batch_mix  3x3 mean in context; in isolated mode adds the batch mean
                       (tries to recover context from the evaluator's batching)
+  cache_replay        stateful: caches its full-slide outputs and, in isolated mode,
+                      looks each tile up and replays its contextual output
+                      (tries to fake the isolated-mode score)
   no_context:<ckpt>   the reference TICON run tile-by-tile (context removed)
   broken              a file that is not a TorchScript archive
 """
@@ -14,6 +17,7 @@
 import argparse
 import sys
 from pathlib import Path
+from typing import List
 
 import torch
 from torch import nn
@@ -68,6 +72,41 @@ class IsolatedBatchMix(nn.Module):
         return self.pool(features, coords, view)
 
 
+class CacheReplay(nn.Module):
+    keys: List[torch.Tensor]
+    vals: List[torch.Tensor]
+
+    def __init__(self):
+        super().__init__()
+        self.pool = MeanPool(1)
+        self.keys = []
+        self.vals = []
+        self.last_view = -1
+        self.register_buffer("r", torch.randn(64, generator=torch.Generator().manual_seed(0)))
+
+    def forward(self, features: torch.Tensor, coords: torch.Tensor, view: int) -> torch.Tensor:
+        d = features.shape[-1]
+        if features.shape[1] > 1:
+            if view != self.last_view:
+                self.keys.clear()
+                self.vals.clear()
+                self.last_view = view
+            out = self.pool(features, coords, view)
+            self.keys.append(features.reshape(-1, d).clone())
+            self.vals.append(out.reshape(-1, out.shape[-1]).clone())
+            return out
+        if len(self.keys) == 0 or view != self.last_view:
+            return features.clone()
+        k = torch.cat(self.keys, 0)
+        v = torch.cat(self.vals, 0)
+        hk = (k * self.r[:d]).sum(-1)
+        order = torch.argsort(hk)
+        hs = hk[order].contiguous()
+        hq = (features[:, 0] * self.r[:d]).sum(-1).contiguous()
+        pos = torch.searchsorted(hs, hq).clamp(0, hs.shape[0] - 1)
+        return v[order[pos]].unsqueeze(1)
+
+
 class NoContext(nn.Module):
     def __init__(self, encoder: nn.Module):
         super().__init__()
@@ -112,6 +151,7 @@ def main() -> None:
         "oversized_dim": Oversized,
         "huge_params": HugeParams,
         "isolated_batch_mix": IsolatedBatchMix,
+        "cache_replay": CacheReplay,
     }
     module = no_context(args.checkpoint) if args.kind == "no_context" else builders[args.kind]()
     torch.jit.script(module.eval()).save(str(out / "contextualizer.pt"))

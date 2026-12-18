@@ -1,0 +1,88 @@
+[eval/train] scoring ticon_h12_4k (/home/user/tmp/sweep/E/one/ticon_h12_4k/ticon_h12_4k/contextualizer.pt)
+[eval/train] ticon_h12_4k: ok
+{
+  "slice": "dev",
+  "experiments": {
+    "catch_hoptimus_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 51.83603558039928,
+          "f1_macro_isolated": 51.83603558039928,
+          "balanced_accuracy": 50.997564889636,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 58.64128596160455,
+          "f1_macro_isolated": 51.83603558039928,
+          "balanced_accuracy": 58.33632384039238,
+          "context_gain": 6.805250381205269,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_h12_4k": {
+          "f1_macro": 54.00920532493253,
+          "f1_macro_isolated": 51.69277552033616,
+          "balanced_accuracy": 54.81956752392075,
+          "context_gain": 2.3164298045963676,
+          "contextualizer_params_M": 0.707148
+        }
+      }
+    },
+    "catch_uni2_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 50.322120521089694,
+          "f1_macro_isolated": 50.322120521089694,
+          "balanced_accuracy": 48.744454660138295,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 60.514699963742736,
+          "f1_macro_isolated": 50.322120521089694,
+          "balanced_accuracy": 60.81292163038351,
+          "context_gain": 10.192579442653042,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_h12_4k": {
+          "f1_macro": 51.909120866074545,
+          "f1_macro_isolated": 48.79512049212275,
+          "balanced_accuracy": 51.88681486953739,
+          "context_gain": 3.1140003739517965,
+          "contextualizer_params_M": 0.707148
+        }
+      }
+    },
+    "catch_conch_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 43.41121972979033,
+          "f1_macro_isolated": 43.41121972979033,
+          "balanced_accuracy": 40.940705474078484,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 52.94414377227196,
+          "f1_macro_isolated": 43.41121972979033,
+          "balanced_accuracy": 51.223651805765414,
+          "context_gain": 9.532924042481625,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_h12_4k": {
+          "f1_macro": 48.33705828181139,
+          "f1_macro_isolated": 43.602215246686754,
+          "balanced_accuracy": 47.13972911679709,
+          "context_gain": 4.734843035124634,
+          "contextualizer_params_M": 0.707148
+        }
+      }
+    }
+  },
+  "_status": {
+    "ticon_h12_4k": "ok",
+    "tile_encoder_only": "ok (built-in baseline)",
+    "neighborhood_mean_3x3": "ok (built-in baseline)"
+  }
+}
+

@@ -212,8 +212,13 @@ def run_isolated(module, feats, view):
 def score_module(path: Path, data_path: Path) -> dict:
     import torch
 
-    module = torch.jit.load(str(path), map_location="cpu")
-    module.eval()
+    def load():
+        # fresh instance per view and mode (no state carried from full-slide to isolated mode)
+        m = torch.jit.load(str(path), map_location="cpu")
+        m.eval()
+        return m
+
+    module = load()
     n_params = int(sum(t.numel() for t in module.state_dict().values()))
     if n_params > MAX_PARAMS:
         raise ValueError(f"{n_params} parameters/buffers exceed the budget of {MAX_PARAMS}")
@@ -223,12 +228,14 @@ def score_module(path: Path, data_path: Path) -> dict:
     labels = {r: data[r]["labels"] for r in ROLE_SPLITS}
     for v in range(data["n_views"]):
         f = data["val"][f"features_{v}"]
-        run_contextual(module, f[:1], coords, v)
-        run_isolated(module, f[:1, :8], v)
+        run_contextual(load(), f[:1], coords, v)
+        run_isolated(load(), f[:1, :8], v)
     results = {}
     for v, experiment in enumerate(EXPERIMENTS[: data["n_views"]]):
         base = {r: data[r][f"features_{v}"] for r in ROLE_SPLITS}
+        module = load()
         ctx = {r: run_contextual(module, base[r], coords, v) for r in base}
+        module = load()
         iso = {r: run_isolated(module, base[r], v) for r in base}
         pc = probe({r: [base[r], ctx[r]] for r in base}, labels, nc)
         pi = probe({r: [base[r], iso[r]] for r in base}, labels, nc)

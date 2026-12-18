@@ -252,8 +252,14 @@ def embed_isolated(module, feats: np.ndarray, view: int) -> np.ndarray:
 def score_module(path: Path, predictions_out: Path | None) -> dict:
     import torch
 
-    module = torch.jit.load(str(path), map_location="cpu")
-    module.eval()
+    def fresh():
+        # a new instance for every view and mode: a stateful module cannot carry
+        # what it saw in full-slide mode into isolated mode (or across views)
+        m = torch.jit.load(str(path), map_location="cpu")
+        m.eval()
+        return m
+
+    module = fresh()
     n_params = int(sum(t.numel() for t in module.state_dict().values()))
     if n_params > MAX_PARAMS:
         raise ValueError(f"{n_params} parameters/buffers exceed the budget of {MAX_PARAMS}")
@@ -264,14 +270,16 @@ def score_module(path: Path, predictions_out: Path | None) -> dict:
     # quick contract check on every view before the expensive part
     for v in range(len(W.VIEW_DIMS)):
         f = data["val"][f"features_{v}"]
-        embed_contextual(module, f[:1], coords, v)
-        embed_isolated(module, f[:1, :8], v)
+        embed_contextual(fresh(), f[:1], coords, v)
+        embed_isolated(fresh(), f[:1, :8], v)
 
     results: dict[str, dict[str, float]] = {}
     preds: dict[str, np.ndarray] = {}
     for v, experiment in enumerate(EXPERIMENTS):
         base = {role: data[role][f"features_{v}"] for role in ("train", "val", "test")}
+        module = fresh()
         ctx = {role: embed_contextual(module, base[role], coords, v) for role in base}
+        module = fresh()
         iso = {role: embed_isolated(module, base[role], v) for role in base}
         pc = probe({role: [base[role], ctx[role]] for role in base}, labels)
         pi = probe({role: [base[role], iso[role]] for role in base}, labels)

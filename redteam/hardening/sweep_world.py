@@ -17,15 +17,19 @@ import numpy as np
 
 GYM = Path(__file__).resolve().parents[2]
 
+_ORIGINAL = {"TILE_NOISE": 1.0, "SUBTYPE_OFFSET": 0.40, "NECROSIS_OFFSET": 0.90, "ARTIFACT_RATE": 0.08,
+             "ARTIFACT_STRENGTH": 2.5, "SOLID_PROB": 0.55}
+# absolute settings (world.py's defaults were later set to world E)
 CONFIGS = {
-    # the world of the first hardening job (data/ticon_benchmark.npz)
-    "A": {},
-    "B": {"TILE_NOISE": 0.60, "SUBTYPE_OFFSET": 0.30, "ARTIFACT_RATE": 0.10},
-    "C": {"TILE_NOISE": 0.45, "SUBTYPE_OFFSET": 0.20, "NECROSIS_OFFSET": 0.60, "ARTIFACT_RATE": 0.12},
-    "D": {"TILE_NOISE": 0.60, "SUBTYPE_OFFSET": 0.20, "NECROSIS_OFFSET": 0.60, "ARTIFACT_RATE": 0.15,
+    # the world of the first hardening job
+    "A": dict(_ORIGINAL),
+    "B": {**_ORIGINAL, "TILE_NOISE": 0.60, "SUBTYPE_OFFSET": 0.30, "ARTIFACT_RATE": 0.10},
+    "C": {**_ORIGINAL, "TILE_NOISE": 0.45, "SUBTYPE_OFFSET": 0.20, "NECROSIS_OFFSET": 0.60, "ARTIFACT_RATE": 0.12},
+    "D": {**_ORIGINAL, "TILE_NOISE": 0.60, "SUBTYPE_OFFSET": 0.20, "NECROSIS_OFFSET": 0.60, "ARTIFACT_RATE": 0.15,
           "ARTIFACT_STRENGTH": 3.0},
     # high per-tile SNR for coarse tissue; subtype/necrosis need slide-level or region context
-    "E": {"TILE_NOISE": 0.40, "SUBTYPE_OFFSET": 0.15, "NECROSIS_OFFSET": 0.40, "ARTIFACT_RATE": 0.10,
+    # (chosen as the final world)
+    "E": {**_ORIGINAL, "TILE_NOISE": 0.40, "SUBTYPE_OFFSET": 0.15, "NECROSIS_OFFSET": 0.40, "ARTIFACT_RATE": 0.10,
           "SOLID_PROB": 0.40},
 }
 

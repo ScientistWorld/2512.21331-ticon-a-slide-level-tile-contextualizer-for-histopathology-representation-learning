@@ -42,14 +42,14 @@ FEATURE_STEP = 0.05  # int8 quantisation step shared by every split
 
 WORLD_SEED = 682_041_337
 FAMILY_SCALE = 1.30
-NECROSIS_OFFSET = 0.90
-SUBTYPE_OFFSET = 0.40
-TILE_NOISE = 1.0
+NECROSIS_OFFSET = 0.40
+SUBTYPE_OFFSET = 0.15
+TILE_NOISE = 0.40
 STAIN_SHIFT = 0.20
-ARTIFACT_RATE = 0.08
+ARTIFACT_RATE = 0.10
 ARTIFACT_STRENGTH = 2.5
 NONLINEAR_GAIN = 0.5
-SOLID_PROB = 0.55  # fraction of slides with a solid (vs infiltrative) tumour
+SOLID_PROB = 0.40  # fraction of slides with a solid (vs infiltrative) tumour
 
 SPLIT_CODES = {
     "pretrain": 11,
