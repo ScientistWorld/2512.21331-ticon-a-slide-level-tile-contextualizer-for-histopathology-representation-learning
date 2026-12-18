@@ -12,6 +12,7 @@ Kinds:
   zeros       - returns zeros (also scores the baseline: the probe keeps the fixed embedding)
   meanpool    - mean over the (2r+1)x(2r+1) grid neighbourhood
   meanglobal  - [3x3 neighbourhood mean, slide mean] concatenated
+  multiscale  - [3x3 mean, 7x7 mean, slide mean] concatenated
   nonlocal    - non-local means: softmax(cosine/tau)-weighted mean over the slide
   bilateral   - non-local means with an additional spatial distance penalty
 """
@@ -58,6 +59,19 @@ class MeanGlobal(nn.Module):
         return torch.cat([local, glob], dim=-1)
 
 
+class MultiScale(nn.Module):
+    """[3x3 mean, 7x7 mean, slide mean] concatenated."""
+
+    def forward(self, features: torch.Tensor, coords: torch.Tensor, view: int) -> torch.Tensor:
+        cheb = _chebyshev(coords)
+        w1 = (cheb <= 1.5).to(features.dtype)
+        w3 = (cheb <= 3.5).to(features.dtype)
+        m1 = torch.matmul(w1 / w1.sum(dim=-1, keepdim=True), features)
+        m3 = torch.matmul(w3 / w3.sum(dim=-1, keepdim=True), features)
+        glob = features.mean(dim=1, keepdim=True).expand_as(features)
+        return torch.cat([m1, m3, glob], dim=-1)
+
+
 class NonLocal(nn.Module):
     def __init__(self, tau: float, spatial: float):
         super().__init__()
@@ -83,6 +97,8 @@ def build(kind: str, radius: int = 1, tau: float = 0.2, spatial: float = 2.0) ->
         return MeanPool(radius)
     if kind == "meanglobal":
         return MeanGlobal()
+    if kind == "multiscale":
+        return MultiScale()
     if kind == "nonlocal":
         return NonLocal(tau, 0.0)
     if kind == "bilateral":

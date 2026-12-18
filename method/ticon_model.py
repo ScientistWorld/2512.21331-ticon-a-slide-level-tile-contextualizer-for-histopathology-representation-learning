@@ -171,7 +171,8 @@ class TICON(nn.Module):
         n_visible = min(n_visible, n_tokens - 1)
         n_pred = min(max(1, int(round(n_tokens * self.config.prediction_ratio))), n_tokens - n_visible)
 
-        perm = torch.rand(bsz, n_tokens, generator=generator, device=x.device).argsort(dim=1)
+        # random masks drawn on the CPU stream so CPU and GPU runs see the same masks
+        perm = torch.rand(bsz, n_tokens, generator=generator).argsort(dim=1).to(x.device)
         vis_idx = perm[:, :n_visible]
         pred_idx = perm[:, n_visible : n_visible + n_pred]  # sampled from the masked set
         bidx = torch.arange(bsz, device=x.device)[:, None]
