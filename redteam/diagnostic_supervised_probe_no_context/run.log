@@ -1,0 +1,6 @@
+view 0: train acc 0.619
+view 1: train acc 0.625
+view 2: train acc 0.566
+params_M 0.000588
+agent train eval rc=0
+hidden test rc=0

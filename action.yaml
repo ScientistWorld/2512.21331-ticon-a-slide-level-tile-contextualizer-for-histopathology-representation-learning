@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Red-team audit resume: remaining runs (reference seeds, weaker/better TICON variants, easier-data shortcut, low-noise lottery) with single-thread BLAS/torch"
+notes: "Red-team audit: one diagnostic run (train-label probe on own features only) to measure how much spatial context is worth in the synthetic data"

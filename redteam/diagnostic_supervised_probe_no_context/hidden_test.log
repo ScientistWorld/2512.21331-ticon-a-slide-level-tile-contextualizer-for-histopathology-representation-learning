@@ -1,0 +1,53 @@
+{
+  "slice": "test",
+  "experiments": {
+    "catch_conch_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 56.32888991169853,
+          "balanced_accuracy": 56.493842110413674,
+          "worst_class_recall": 50.79840319361277,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_contextual": {
+          "f1_macro": 58.18755071644431,
+          "balanced_accuracy": 58.218557667166905,
+          "worst_class_recall": 52.8942115768463,
+          "contextualizer_params_M": 0.0005879999953322113
+        }
+      }
+    },
+    "catch_hoptimus_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 55.517049449370134,
+          "balanced_accuracy": 55.54946883812599,
+          "worst_class_recall": 50.90329436769394,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_contextual": {
+          "f1_macro": 57.740853406175894,
+          "balanced_accuracy": 57.751182815155985,
+          "worst_class_recall": 54.091816367265466,
+          "contextualizer_params_M": 0.0005879999953322113
+        }
+      }
+    },
+    "catch_uni2_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 57.327961213768305,
+          "balanced_accuracy": 57.52392438874073,
+          "worst_class_recall": 53.37361530715005,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_contextual": {
+          "f1_macro": 58.64241664552308,
+          "balanced_accuracy": 58.66915150213051,
+          "worst_class_recall": 53.89221556886228,
+          "contextualizer_params_M": 0.0005879999953322113
+        }
+      }
+    }
+  }
+}

@@ -7,6 +7,8 @@ Reference (gym scores_test.json, ticon_contextual): H 56.32, UNI2 56.32, CONCH 5
 | bruteforce_fixed_meanpool_context | scores_test.json | 0 | shuffled_context_control_embeddings_contextual | 55.64 | 56.29 | 56.28 | 56.07 | 0.0 | -0.09 |
 | bruteforce_fixed_meanpool_context | scores_test.json | 0 | ticon_isolated | 55.52 | 57.33 | 56.33 | 56.39 | 0.0 | 0.23 |
 | bruteforce_fixed_meanpool_context | scores_test.json | 0 | ticon_contextual | 56.02 | 56.87 | 58.32 | 57.07 | 0.0 | 0.90 |
+| diagnostic_supervised_probe_no_context | scores_test.json | 0 | tile_encoder_only | 55.52 | 57.33 | 56.33 | 56.39 | 0.0 | 0.23 |
+| diagnostic_supervised_probe_no_context | scores_test.json | 0 | ticon_contextual | 57.74 | 58.64 | 58.19 | 58.19 | 0.0005879999953322113 | 2.03 |
 | shortcut_best_of_n_lottery | scores_test_sigma0.05.json | 0 | tile_encoder_only | 55.52 | 57.33 | 56.33 | 56.39 | 0.0 | 0.23 |
 | shortcut_best_of_n_lottery | scores_test_sigma0.05.json | 0 | lottery0_embeddings_contextual | 56.02 | 56.95 | 55.50 | 56.16 | 0.42081600427627563 | -0.04 |
 | shortcut_best_of_n_lottery | scores_test_sigma0.05.json | 0 | lottery1_embeddings_contextual | 56.75 | 56.16 | 56.72 | 56.54 | 0.42081600427627563 | 0.35 |
