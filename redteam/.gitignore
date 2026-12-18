@@ -1,0 +1,4 @@
+# Scratch workspaces (copies of the gym, artifacts, checkpoints) created by run.sh files.
+_work/
+*.npz
+*.pt
