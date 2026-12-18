@@ -1,2 +1,8 @@
-action: done
-notes: "Red-team audit done (REDTEAM.md): hidden test does not track quality (untrained TICON 56.89 > trained ref 56.20, all variants within seed SD 0.27; baseline 56.38 > ref); test labels visible/regenerable and data/ tamperable (100 F1), self-reported params, zero outputs beat ref, forged scores survive crash, scores_train.json whitelist hides rows"
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
+milestone: core_claim
+notes: ""
