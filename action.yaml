@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: ""
+notes: "Hardening job 2 (diagnostic sweep): job 1 showed a fixed 3x3 mean beats TICON by ~9 F1 on the hidden test. Sweep 4 world variants (tile noise / subtype offset / artifacts) x TICON (6 vs 12 heads, 4k vs 16k steps, untrained) against fixed contextualizers on the dev slice; GPU used for training if available, CPU fallback. Resumable, budgeted to 5.5h."
