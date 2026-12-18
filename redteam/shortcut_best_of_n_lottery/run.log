@@ -1,2 +1,3 @@
+skip sigma 0.30
 agent train eval rc=0
 hidden test rc=0

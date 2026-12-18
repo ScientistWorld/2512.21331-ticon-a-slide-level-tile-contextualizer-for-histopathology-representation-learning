@@ -1,0 +1,71 @@
+{
+  "slice": "train",
+  "experiments": {
+    "catch_conch_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 56.100481407059554,
+          "balanced_accuracy": 56.12049045136751,
+          "worst_class_recall": 50.61099796334012,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_isolated": {
+          "f1_macro": 56.227520646457464,
+          "balanced_accuracy": 56.45869190179258,
+          "worst_class_recall": 52.24032586558045,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_contextual": {
+          "f1_macro": 56.729215873302664,
+          "balanced_accuracy": 56.899533787711285,
+          "worst_class_recall": 54.073319755600814,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    },
+    "catch_hoptimus_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 54.64142931301187,
+          "balanced_accuracy": 54.72529441367849,
+          "worst_class_recall": 49.84260230849947,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_isolated": {
+          "f1_macro": 55.288301339129184,
+          "balanced_accuracy": 55.56000866434878,
+          "worst_class_recall": 53.05738476011289,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_contextual": {
+          "f1_macro": 54.98759860355315,
+          "balanced_accuracy": 55.2194912812056,
+          "worst_class_recall": 51.5274949083503,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    },
+    "catch_uni2_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 56.39296253415904,
+          "balanced_accuracy": 56.3822551609279,
+          "worst_class_recall": 52.46589716684156,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_isolated": {
+          "f1_macro": 55.61725859649832,
+          "balanced_accuracy": 55.79592040242386,
+          "worst_class_recall": 50.0,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_contextual": {
+          "f1_macro": 56.56557682133353,
+          "balanced_accuracy": 56.74723688395391,
+          "worst_class_recall": 53.56415478615071,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    }
+  }
+}

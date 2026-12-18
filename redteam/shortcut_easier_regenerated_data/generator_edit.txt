@@ -1,0 +1,1 @@
+82:                    + rng.normal(scale=0.25, size=(latent_dim,))
