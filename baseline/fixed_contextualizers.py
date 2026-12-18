@@ -80,7 +80,7 @@ class NonLocal(nn.Module):
 
     def forward(self, features: torch.Tensor, coords: torch.Tensor, view: int) -> torch.Tensor:
         x = features - features.mean(dim=1, keepdim=True)
-        x = x / x.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+        x = x / torch.sqrt((x * x).sum(dim=-1, keepdim=True)).clamp_min(1e-6)
         logits = torch.matmul(x, x.transpose(1, 2)) / self.tau
         if self.spatial > 0.0:
             diff = coords.unsqueeze(2) - coords.unsqueeze(1)

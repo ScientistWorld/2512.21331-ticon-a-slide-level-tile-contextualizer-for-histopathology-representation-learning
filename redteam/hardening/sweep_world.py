@@ -24,6 +24,9 @@ CONFIGS = {
     "C": {"TILE_NOISE": 0.45, "SUBTYPE_OFFSET": 0.20, "NECROSIS_OFFSET": 0.60, "ARTIFACT_RATE": 0.12},
     "D": {"TILE_NOISE": 0.60, "SUBTYPE_OFFSET": 0.20, "NECROSIS_OFFSET": 0.60, "ARTIFACT_RATE": 0.15,
           "ARTIFACT_STRENGTH": 3.0},
+    # high per-tile SNR for coarse tissue; subtype/necrosis need slide-level or region context
+    "E": {"TILE_NOISE": 0.40, "SUBTYPE_OFFSET": 0.15, "NECROSIS_OFFSET": 0.40, "ARTIFACT_RATE": 0.10,
+          "SOLID_PROB": 0.40},
 }
 
 

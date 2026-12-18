@@ -49,6 +49,7 @@ STAIN_SHIFT = 0.20
 ARTIFACT_RATE = 0.08
 ARTIFACT_STRENGTH = 2.5
 NONLINEAR_GAIN = 0.5
+SOLID_PROB = 0.55  # fraction of slides with a solid (vs infiltrative) tumour
 
 SPLIT_CODES = {
     "pretrain": 11,
@@ -156,7 +157,7 @@ def label_map(rng: np.random.Generator) -> np.ndarray:
     tumor_cls = 4 + int(rng.integers(2))
     tumor = np.zeros((g, g), dtype=bool)
     necrosis = np.zeros((g, g), dtype=bool)
-    if rng.random() < 0.55:  # solid growth pattern
+    if rng.random() < SOLID_PROB:  # solid growth pattern
         for _ in range(int(rng.integers(1, 3))):
             cy, cx = rng.uniform(3.0, g - 4.0, size=2)
             ry, rx = rng.uniform(2.2, 4.8, size=2)
