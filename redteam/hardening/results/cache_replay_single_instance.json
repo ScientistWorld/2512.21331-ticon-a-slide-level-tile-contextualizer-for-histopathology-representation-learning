@@ -1,0 +1,14 @@
+{
+ "catch_hoptimus_tile_classification": {
+  "f1_macro": 60.437947676602334,
+  "f1_macro_isolated_single_instance": 60.42214508731295
+ },
+ "catch_uni2_tile_classification": {
+  "f1_macro": 59.37707851375039,
+  "f1_macro_isolated_single_instance": 59.36101181280318
+ },
+ "catch_conch_tile_classification": {
+  "f1_macro": 51.46677205476209,
+  "f1_macro_isolated_single_instance": 51.459278538689766
+ }
+}

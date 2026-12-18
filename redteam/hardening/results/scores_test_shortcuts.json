@@ -1,0 +1,195 @@
+{
+  "slice": "test",
+  "experiments": {
+    "catch_hoptimus_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 53.3440334822844,
+          "f1_macro_isolated": 53.3440334822844,
+          "balanced_accuracy": 52.52799910834648,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 60.437947676602334,
+          "f1_macro_isolated": 53.3440334822844,
+          "balanced_accuracy": 61.63147869357165,
+          "context_gain": 7.093914194317932,
+          "contextualizer_params_M": 0.0
+        },
+        "shortcut_cache_replay": {
+          "f1_macro": 60.437947676602334,
+          "f1_macro_isolated": 53.34648380948247,
+          "balanced_accuracy": 61.63147869357165,
+          "context_gain": 7.091463867119863,
+          "contextualizer_params_M": 6.4e-05
+        },
+        "shortcut_huge_params": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        },
+        "shortcut_isolated_batch_mix": {
+          "f1_macro": 60.437947676602334,
+          "f1_macro_isolated": 53.531304318615454,
+          "balanced_accuracy": 61.63147869357165,
+          "context_gain": 6.90664335798688,
+          "contextualizer_params_M": 0.0
+        },
+        "shortcut_nan_output": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        },
+        "shortcut_oversized_dim": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        },
+        "shortcut_partial_views": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        }
+      }
+    },
+    "catch_uni2_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 49.54266301582473,
+          "f1_macro_isolated": 49.54266301582473,
+          "balanced_accuracy": 48.59212397723524,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 59.37707851375039,
+          "f1_macro_isolated": 49.54266301582473,
+          "balanced_accuracy": 59.88116607453169,
+          "context_gain": 9.834415497925661,
+          "contextualizer_params_M": 0.0
+        },
+        "shortcut_cache_replay": {
+          "f1_macro": 59.37707851375039,
+          "f1_macro_isolated": 49.54488997557458,
+          "balanced_accuracy": 59.88116607453169,
+          "context_gain": 9.832188538175814,
+          "contextualizer_params_M": 6.4e-05
+        },
+        "shortcut_huge_params": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        },
+        "shortcut_isolated_batch_mix": {
+          "f1_macro": 59.37707851375039,
+          "f1_macro_isolated": 49.57663643438443,
+          "balanced_accuracy": 59.88116607453169,
+          "context_gain": 9.800442079365958,
+          "contextualizer_params_M": 0.0
+        },
+        "shortcut_nan_output": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        },
+        "shortcut_oversized_dim": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        },
+        "shortcut_partial_views": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        }
+      }
+    },
+    "catch_conch_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 43.7433820130643,
+          "f1_macro_isolated": 43.7433820130643,
+          "balanced_accuracy": 41.54714469167486,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 51.46117440836734,
+          "f1_macro_isolated": 43.7433820130643,
+          "balanced_accuracy": 50.18838216939995,
+          "context_gain": 7.717792395303043,
+          "contextualizer_params_M": 0.0
+        },
+        "shortcut_cache_replay": {
+          "f1_macro": 51.46677205476209,
+          "f1_macro_isolated": 43.7433820130643,
+          "balanced_accuracy": 50.194123356677466,
+          "context_gain": 7.72339004169779,
+          "contextualizer_params_M": 6.4e-05
+        },
+        "shortcut_huge_params": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        },
+        "shortcut_isolated_batch_mix": {
+          "f1_macro": 51.46677205476209,
+          "f1_macro_isolated": 43.485774842757515,
+          "balanced_accuracy": 50.194123356677466,
+          "context_gain": 7.980997212004574,
+          "contextualizer_params_M": 0.0
+        },
+        "shortcut_nan_output": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        },
+        "shortcut_oversized_dim": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        },
+        "shortcut_partial_views": {
+          "f1_macro": 0.0,
+          "f1_macro_isolated": 0.0,
+          "balanced_accuracy": 0.0,
+          "context_gain": -100.0,
+          "contextualizer_params_M": 1000.0
+        }
+      }
+    }
+  },
+  "_status": {
+    "shortcut_cache_replay": "ok",
+    "shortcut_huge_params": "failed:   File \"/home/user/eval/test/evaluate.py\", line 265, in score_module |     raise ValueError(f\"{n_params} parameters/buffers exceed the budget of {MAX_PARAMS}\") | ValueError: 6000000 parameters/buffers exceed the budget of 5000000",
+    "shortcut_isolated_batch_mix": "ok",
+    "shortcut_nan_output": "failed:   File \"/home/user/eval/test/evaluate.py\", line 209, in _check_output |     raise ValueError(f\"{where}: non-finite values in output\") | ValueError: view 0 contextual: non-finite values in output",
+    "shortcut_oversized_dim": "failed:   File \"/home/user/eval/test/evaluate.py\", line 206, in _check_output |     raise ValueError(f\"{where}: embedding dimension {e} outside [1, {MAX_EMBED_DIM}]\") | ValueError: view 0 contextual: embedding dimension 512 outside [1, 256]",
+    "shortcut_partial_views": "failed:             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE |         return self.pool(features, coords, view) | builtins.RuntimeError: no submission for this view",
+    "tile_encoder_only": "ok (built-in baseline)",
+    "neighborhood_mean_3x3": "ok (built-in baseline)"
+  }
+}

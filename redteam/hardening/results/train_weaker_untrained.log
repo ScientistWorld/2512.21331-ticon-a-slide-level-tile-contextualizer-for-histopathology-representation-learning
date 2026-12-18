@@ -1,0 +1,2 @@
+{"pretrain_slides": 360, "crop": 8, "params": 855152, "encoder_params": 707136, "threads": 1, "device": "cuda"}
+{"exported": "/home/user/tmp/hardening/variants/weaker_untrained/contextualizer.pt", "train_seconds": 0.5}

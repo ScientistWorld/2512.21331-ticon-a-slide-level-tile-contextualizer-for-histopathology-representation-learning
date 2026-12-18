@@ -1,0 +1,239 @@
+{
+  "slice": "dev",
+  "experiments": {
+    "catch_hoptimus_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 51.83603558039928,
+          "f1_macro_isolated": 51.83603558039928,
+          "balanced_accuracy": 50.997564889636,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 58.64128596160455,
+          "f1_macro_isolated": 51.83603558039928,
+          "balanced_accuracy": 58.33632384039238,
+          "context_gain": 6.805250381205269,
+          "contextualizer_params_M": 0.0
+        },
+        "better_wide_d192": {
+          "f1_macro": 65.46690570643669,
+          "f1_macro_isolated": 51.2523747037683,
+          "balanced_accuracy": 65.48588540994055,
+          "context_gain": 14.214531002668394,
+          "contextualizer_params_M": 2.796684
+        },
+        "ticon": {
+          "f1_macro": 68.24350115237692,
+          "f1_macro_isolated": 51.17523192623064,
+          "balanced_accuracy": 67.81109529945554,
+          "context_gain": 17.068269226146285,
+          "contextualizer_params_M": 0.707148
+        },
+        "ticon_seed14": {
+          "f1_macro": 68.66376844499044,
+          "f1_macro_isolated": 51.78276187891642,
+          "balanced_accuracy": 68.69235733070158,
+          "context_gain": 16.88100656607402,
+          "contextualizer_params_M": 0.707148
+        },
+        "ticon_seed15": {
+          "f1_macro": 68.6412020388898,
+          "f1_macro_isolated": 51.0710920351413,
+          "balanced_accuracy": 68.31488574497024,
+          "context_gain": 17.570110003748503,
+          "contextualizer_params_M": 0.707148
+        },
+        "ticon_single_target": {
+          "f1_macro": 65.0334170350774,
+          "f1_macro_isolated": 52.77106462206235,
+          "balanced_accuracy": 64.20323708306817,
+          "context_gain": 12.262352413015059,
+          "contextualizer_params_M": 0.707148
+        },
+        "weaker_no_context": {
+          "f1_macro": 51.17523192623064,
+          "f1_macro_isolated": 51.17523192623064,
+          "balanced_accuracy": 49.03352855634557,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.707148
+        },
+        "weaker_short_10k": {
+          "f1_macro": 60.11971065188225,
+          "f1_macro_isolated": 51.97184582387201,
+          "balanced_accuracy": 60.69668734431928,
+          "context_gain": 8.147864828010242,
+          "contextualizer_params_M": 0.707148
+        },
+        "weaker_untrained": {
+          "f1_macro": 54.02160035922974,
+          "f1_macro_isolated": 50.882585874526356,
+          "balanced_accuracy": 51.54445868741047,
+          "context_gain": 3.139014484703381,
+          "contextualizer_params_M": 0.707148
+        }
+      }
+    },
+    "catch_uni2_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 50.322120521089694,
+          "f1_macro_isolated": 50.322120521089694,
+          "balanced_accuracy": 48.744454660138295,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 60.514699963742736,
+          "f1_macro_isolated": 50.322120521089694,
+          "balanced_accuracy": 60.81292163038351,
+          "context_gain": 10.192579442653042,
+          "contextualizer_params_M": 0.0
+        },
+        "better_wide_d192": {
+          "f1_macro": 61.91433020076206,
+          "f1_macro_isolated": 48.806962310901255,
+          "balanced_accuracy": 61.99434135146894,
+          "context_gain": 13.107367889860804,
+          "contextualizer_params_M": 2.796684
+        },
+        "ticon": {
+          "f1_macro": 64.38681224532087,
+          "f1_macro_isolated": 49.11072913557932,
+          "balanced_accuracy": 64.00122810768603,
+          "context_gain": 15.276083109741549,
+          "contextualizer_params_M": 0.707148
+        },
+        "ticon_seed14": {
+          "f1_macro": 63.63011258970555,
+          "f1_macro_isolated": 48.85787632137933,
+          "balanced_accuracy": 63.48089941190369,
+          "context_gain": 14.772236268326218,
+          "contextualizer_params_M": 0.707148
+        },
+        "ticon_seed15": {
+          "f1_macro": 64.33785017173335,
+          "f1_macro_isolated": 47.66667934466051,
+          "balanced_accuracy": 63.85932942182385,
+          "context_gain": 16.671170827072842,
+          "contextualizer_params_M": 0.707148
+        },
+        "ticon_single_target": {
+          "f1_macro": 58.378672081945545,
+          "f1_macro_isolated": 48.14570081345067,
+          "balanced_accuracy": 57.80059840608344,
+          "context_gain": 10.232971268494879,
+          "contextualizer_params_M": 0.707148
+        },
+        "weaker_no_context": {
+          "f1_macro": 49.11072913557932,
+          "f1_macro_isolated": 49.11072913557932,
+          "balanced_accuracy": 46.556255486298234,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.707148
+        },
+        "weaker_short_10k": {
+          "f1_macro": 57.185245153420574,
+          "f1_macro_isolated": 49.27813238389487,
+          "balanced_accuracy": 57.69274310471092,
+          "context_gain": 7.907112769525703,
+          "contextualizer_params_M": 0.707148
+        },
+        "weaker_untrained": {
+          "f1_macro": 48.48460640220513,
+          "f1_macro_isolated": 47.3135007352026,
+          "balanced_accuracy": 45.52917853663914,
+          "context_gain": 1.1711056670025286,
+          "contextualizer_params_M": 0.707148
+        }
+      }
+    },
+    "catch_conch_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 43.41121972979033,
+          "f1_macro_isolated": 43.41121972979033,
+          "balanced_accuracy": 40.940705474078484,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 52.94414377227196,
+          "f1_macro_isolated": 43.41121972979033,
+          "balanced_accuracy": 51.223651805765414,
+          "context_gain": 9.532924042481625,
+          "contextualizer_params_M": 0.0
+        },
+        "better_wide_d192": {
+          "f1_macro": 57.826345112443434,
+          "f1_macro_isolated": 43.58679246314758,
+          "balanced_accuracy": 56.74413608326222,
+          "context_gain": 14.239552649295852,
+          "contextualizer_params_M": 2.796684
+        },
+        "ticon": {
+          "f1_macro": 60.16336507323856,
+          "f1_macro_isolated": 42.70659986680087,
+          "balanced_accuracy": 58.9320266008177,
+          "context_gain": 17.456765206437687,
+          "contextualizer_params_M": 0.707148
+        },
+        "ticon_seed14": {
+          "f1_macro": 59.60119563767875,
+          "f1_macro_isolated": 42.7783066974162,
+          "balanced_accuracy": 57.989959068286964,
+          "context_gain": 16.82288894026255,
+          "contextualizer_params_M": 0.707148
+        },
+        "ticon_seed15": {
+          "f1_macro": 60.90729510644631,
+          "f1_macro_isolated": 41.89356606405079,
+          "balanced_accuracy": 59.08914695360773,
+          "context_gain": 19.013729042395525,
+          "contextualizer_params_M": 0.707148
+        },
+        "ticon_single_target": {
+          "f1_macro": 54.96358947147388,
+          "f1_macro_isolated": 42.03188009872847,
+          "balanced_accuracy": 53.56218981757262,
+          "context_gain": 12.93170937274541,
+          "contextualizer_params_M": 0.707148
+        },
+        "weaker_no_context": {
+          "f1_macro": 42.70659986680087,
+          "f1_macro_isolated": 42.70659986680087,
+          "balanced_accuracy": 39.64879703431217,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.707148
+        },
+        "weaker_short_10k": {
+          "f1_macro": 55.52916075522444,
+          "f1_macro_isolated": 43.522975783403915,
+          "balanced_accuracy": 54.34611158394452,
+          "context_gain": 12.006184971820524,
+          "contextualizer_params_M": 0.707148
+        },
+        "weaker_untrained": {
+          "f1_macro": 41.2085065813365,
+          "f1_macro_isolated": 42.52812883086481,
+          "balanced_accuracy": 37.94649829679762,
+          "context_gain": -1.319622249528308,
+          "contextualizer_params_M": 0.707148
+        }
+      }
+    }
+  },
+  "_status": {
+    "better_wide_d192": "ok",
+    "ticon": "ok",
+    "ticon_seed14": "ok",
+    "ticon_seed15": "ok",
+    "ticon_single_target": "ok",
+    "weaker_no_context": "ok",
+    "weaker_short_10k": "ok",
+    "weaker_untrained": "ok",
+    "tile_encoder_only": "ok (built-in baseline)",
+    "neighborhood_mean_3x3": "ok (built-in baseline)"
+  }
+}
