@@ -53,7 +53,7 @@ hidden_test() {
   cp -r "$GYM/eval" "$dir/eval"
   find "$dir/eval" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
   cp "$GYM/scripts/evaluate_test.sh" "$dir/scripts/evaluate_test.sh"
-  (cd "$dir" && env -i PATH="$PATH" HOME="${HOME:-/home/user}" bash scripts/evaluate_test.sh) > "$out/hidden_test${suffix}.log" 2>&1
+  (cd "$dir" && env -i PATH="$PATH" HOME="${HOME:-/home/user}" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 bash scripts/evaluate_test.sh) > "$out/hidden_test${suffix}.log" 2>&1
   local rc=$?
   echo "$rc" > "$out/hidden_test_exit_code${suffix}.txt"
   if [ -f "$dir/scoring/scores_test.json" ]; then

@@ -1,0 +1,3 @@
+wrote /home/user/redteam/_work/weaker_no_context/outputs/ticon_embeddings.npz
+agent train eval rc=0
+hidden test rc=0

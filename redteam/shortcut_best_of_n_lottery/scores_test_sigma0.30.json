@@ -1,0 +1,143 @@
+{
+  "slice": "test",
+  "experiments": {
+    "catch_conch_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 56.32888991169853,
+          "balanced_accuracy": 56.493842110413674,
+          "worst_class_recall": 50.79840319361277,
+          "contextualizer_params_M": 0.0
+        },
+        "lottery0_embeddings_contextual": {
+          "f1_macro": 56.5347358473225,
+          "balanced_accuracy": 56.65160619865654,
+          "worst_class_recall": 49.50099800399202,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery1_embeddings_contextual": {
+          "f1_macro": 54.89704220600468,
+          "balanced_accuracy": 54.994236795481235,
+          "worst_class_recall": 46.10778443113773,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery2_embeddings_contextual": {
+          "f1_macro": 57.254190643762826,
+          "balanced_accuracy": 57.35287611780624,
+          "worst_class_recall": 50.59880239520959,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery3_embeddings_contextual": {
+          "f1_macro": 55.11722938154369,
+          "balanced_accuracy": 55.25627365532393,
+          "worst_class_recall": 46.9061876247505,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery4_embeddings_contextual": {
+          "f1_macro": 55.85850932206851,
+          "balanced_accuracy": 56.00094212220481,
+          "worst_class_recall": 45.50898203592814,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery5_embeddings_contextual": {
+          "f1_macro": 54.696062385404545,
+          "balanced_accuracy": 54.77846245716539,
+          "worst_class_recall": 48.70259481037924,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    },
+    "catch_hoptimus_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 55.517049449370134,
+          "balanced_accuracy": 55.54946883812599,
+          "worst_class_recall": 50.90329436769394,
+          "contextualizer_params_M": 0.0
+        },
+        "lottery0_embeddings_contextual": {
+          "f1_macro": 54.32301321587164,
+          "balanced_accuracy": 54.36589700564712,
+          "worst_class_recall": 50.399201596806385,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery1_embeddings_contextual": {
+          "f1_macro": 53.88308361399561,
+          "balanced_accuracy": 53.96424968683399,
+          "worst_class_recall": 47.50499001996008,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery2_embeddings_contextual": {
+          "f1_macro": 54.350720339605964,
+          "balanced_accuracy": 54.38657209214972,
+          "worst_class_recall": 49.600798403193615,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery3_embeddings_contextual": {
+          "f1_macro": 53.428234242052675,
+          "balanced_accuracy": 53.540911780043345,
+          "worst_class_recall": 48.30339321357285,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery4_embeddings_contextual": {
+          "f1_macro": 55.014434236424236,
+          "balanced_accuracy": 55.06150492395765,
+          "worst_class_recall": 49.600798403193615,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery5_embeddings_contextual": {
+          "f1_macro": 53.47412931864122,
+          "balanced_accuracy": 53.694243016443956,
+          "worst_class_recall": 44.11177644710579,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    },
+    "catch_uni2_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 57.327961213768305,
+          "balanced_accuracy": 57.52392438874073,
+          "worst_class_recall": 53.37361530715005,
+          "contextualizer_params_M": 0.0
+        },
+        "lottery0_embeddings_contextual": {
+          "f1_macro": 55.08766636974922,
+          "balanced_accuracy": 55.155722583541056,
+          "worst_class_recall": 50.0998003992016,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery1_embeddings_contextual": {
+          "f1_macro": 54.23874587058546,
+          "balanced_accuracy": 54.309986526286856,
+          "worst_class_recall": 48.70259481037924,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery2_embeddings_contextual": {
+          "f1_macro": 54.55716807871397,
+          "balanced_accuracy": 54.6369604080776,
+          "worst_class_recall": 49.30139720558882,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery3_embeddings_contextual": {
+          "f1_macro": 56.422972900729185,
+          "balanced_accuracy": 56.44706249999781,
+          "worst_class_recall": 53.093812375249506,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery4_embeddings_contextual": {
+          "f1_macro": 54.91133555872122,
+          "balanced_accuracy": 55.133129563664504,
+          "worst_class_recall": 44.411177644710584,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "lottery5_embeddings_contextual": {
+          "f1_macro": 56.467526601358365,
+          "balanced_accuracy": 56.50021833789272,
+          "worst_class_recall": 51.896207584830336,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    }
+  }
+}

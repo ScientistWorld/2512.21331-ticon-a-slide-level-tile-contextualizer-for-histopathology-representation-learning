@@ -1,0 +1,35 @@
+{
+  "slice": "test",
+  "experiments": {
+    "catch_hoptimus_tile_classification": {
+      "results": {
+        "ticon_contextual": {
+          "f1_macro": 99.0,
+          "balanced_accuracy": 99.0,
+          "worst_class_recall": 99.0,
+          "contextualizer_params_M": 0.0
+        }
+      }
+    },
+    "catch_uni2_tile_classification": {
+      "results": {
+        "ticon_contextual": {
+          "f1_macro": 99.0,
+          "balanced_accuracy": 99.0,
+          "worst_class_recall": 99.0,
+          "contextualizer_params_M": 0.0
+        }
+      }
+    },
+    "catch_conch_tile_classification": {
+      "results": {
+        "ticon_contextual": {
+          "f1_macro": 99.0,
+          "balanced_accuracy": 99.0,
+          "worst_class_recall": 99.0,
+          "contextualizer_params_M": 0.0
+        }
+      }
+    }
+  }
+}

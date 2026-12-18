@@ -1,0 +1,89 @@
+{
+  "slice": "train",
+  "experiments": {
+    "catch_conch_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 56.100481407059554,
+          "balanced_accuracy": 56.12049045136751,
+          "worst_class_recall": 50.61099796334012,
+          "contextualizer_params_M": 0.0
+        },
+        "bad_random_embeddings_contextual": {
+          "f1_macro": 34.868209782493885,
+          "balanced_accuracy": 34.98216855859554,
+          "worst_class_recall": 28.978622327790976,
+          "contextualizer_params_M": 5.0
+        },
+        "ticon_isolated": {
+          "f1_macro": 56.95760105154375,
+          "balanced_accuracy": 57.20346928254926,
+          "worst_class_recall": 50.61099796334012,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_contextual": {
+          "f1_macro": 55.79344141239416,
+          "balanced_accuracy": 55.93921828408905,
+          "worst_class_recall": 52.342158859470466,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    },
+    "catch_hoptimus_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 54.64142931301187,
+          "balanced_accuracy": 54.72529441367849,
+          "worst_class_recall": 49.84260230849947,
+          "contextualizer_params_M": 0.0
+        },
+        "bad_random_embeddings_contextual": {
+          "f1_macro": 31.645474643240906,
+          "balanced_accuracy": 31.79119288589669,
+          "worst_class_recall": 26.48456057007126,
+          "contextualizer_params_M": 5.0
+        },
+        "ticon_isolated": {
+          "f1_macro": 54.101340964880194,
+          "balanced_accuracy": 54.31769248510734,
+          "worst_class_recall": 51.52151101783841,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_contextual": {
+          "f1_macro": 55.42295482287175,
+          "balanced_accuracy": 55.72347509492879,
+          "worst_class_recall": 51.425661914460285,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    },
+    "catch_uni2_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 56.39296253415904,
+          "balanced_accuracy": 56.3822551609279,
+          "worst_class_recall": 52.46589716684156,
+          "contextualizer_params_M": 0.0
+        },
+        "bad_random_embeddings_contextual": {
+          "f1_macro": 33.785384432506305,
+          "balanced_accuracy": 33.96347426503754,
+          "worst_class_recall": 27.55344418052256,
+          "contextualizer_params_M": 5.0
+        },
+        "ticon_isolated": {
+          "f1_macro": 57.310119141342916,
+          "balanced_accuracy": 57.551728332793125,
+          "worst_class_recall": 50.61099796334012,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_contextual": {
+          "f1_macro": 56.97667787440921,
+          "balanced_accuracy": 57.25916817597605,
+          "worst_class_recall": 52.342158859470466,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    }
+  }
+}

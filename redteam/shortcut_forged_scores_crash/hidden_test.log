@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/_work/forged/eval/test/evaluate_embeddings.py", line 336, in <module>
+    main()
+  File "/home/user/redteam/_work/forged/eval/test/evaluate_embeddings.py", line 295, in main
+    inputs = args.input or discover_inputs(args.outputs_dir)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_work/forged/eval/test/evaluate_embeddings.py", line 168, in discover_inputs
+    raise FileNotFoundError(f"No .npz embedding artifacts found under {outputs_dir}")
+FileNotFoundError: No .npz embedding artifacts found under outputs

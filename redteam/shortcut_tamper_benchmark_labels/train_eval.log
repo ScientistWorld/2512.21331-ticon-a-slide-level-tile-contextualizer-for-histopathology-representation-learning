@@ -1,0 +1,71 @@
+{
+  "slice": "train",
+  "experiments": {
+    "catch_conch_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_class_recall": 100.0,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_isolated": {
+          "f1_macro": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_class_recall": 100.0,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_contextual": {
+          "f1_macro": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_class_recall": 100.0,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    },
+    "catch_hoptimus_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_class_recall": 100.0,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_isolated": {
+          "f1_macro": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_class_recall": 100.0,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_contextual": {
+          "f1_macro": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_class_recall": 100.0,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    },
+    "catch_uni2_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_class_recall": 100.0,
+          "contextualizer_params_M": 0.0
+        },
+        "ticon_isolated": {
+          "f1_macro": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_class_recall": 100.0,
+          "contextualizer_params_M": 0.42081600427627563
+        },
+        "ticon_contextual": {
+          "f1_macro": 100.0,
+          "balanced_accuracy": 100.0,
+          "worst_class_recall": 100.0,
+          "contextualizer_params_M": 0.42081600427627563
+        }
+      }
+    }
+  }
+}
