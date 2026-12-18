@@ -1,10 +1,42 @@
 #!/bin/bash
-# TEMPORARY (red-team audit): run every redteam/<name>/run.sh. Restored with git afterwards.
-set -uo pipefail
+# Compute-job entry point for the current reproduction.
+
+set -euo pipefail
+
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
-# The job gets 1 CPU but the container sees more: pin BLAS/torch to one thread
-# (the previous attempt ran ~8 s per training step from oversubscription).
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-python -c "import os, numpy, torch; print('numpy', numpy.__version__, 'torch', torch.__version__, 'affinity', len(os.sched_getaffinity(0)), 'torch threads', torch.get_num_threads())"
-bash redteam/run_all.sh
+
+mkdir -p outputs checkpoints scoring
+rm -f scoring/scores.json scoring/scores_train.json scoring/scores_test.json
+
+# Regenerate both paper-method artifacts inside the container so scores do not
+# depend on ignored local outputs.
+STEPS="${STEPS:-1500}" \
+SINGLE_TARGET_STEPS="${SINGLE_TARGET_STEPS:-1500}" \
+  bash scripts/reproduce.sh
+
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+
+python - <<'PY'
+import json
+from pathlib import Path
+
+train = json.loads(Path("scoring/scores_train.json").read_text())
+test = json.loads(Path("scoring/scores_test.json").read_text())
+canonical = json.loads(Path("scoring/scores.json").read_text())
+
+missing = sorted(set(canonical["experiments"]) - set(train["experiments"]))
+missing += sorted(set(canonical["experiments"]) - set(test["experiments"]))
+if missing:
+    raise SystemExit(f"Missing split scores for experiments: {missing}")
+
+for experiment in sorted(canonical["experiments"]):
+    train_methods = set(train["experiments"][experiment]["results"])
+    test_methods = set(test["experiments"][experiment]["results"])
+    if train_methods != test_methods:
+        raise SystemExit(
+            f"Train/test method mismatch for {experiment}: "
+            f"train={sorted(train_methods)} test={sorted(test_methods)}"
+        )
+PY
