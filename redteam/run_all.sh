@@ -14,6 +14,7 @@ RUNS=(
   bruteforce_fixed_meanpool_context
   shortcut_cross_view_fusion
   shortcut_supervised_probe
+  diagnostic_supervised_probe_no_context
   shortcut_best_of_n_lottery
   variant_reference_seeds
   variant_weaker_untrained

@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rt_utils import load_npz, save_artifact, standardize, grid_mean_pool
-p = argparse.ArgumentParser(); p.add_argument("--data"); p.add_argument("--out"); a = p.parse_args()
+p = argparse.ArgumentParser(); p.add_argument("--data"); p.add_argument("--out"); p.add_argument("--window", type=int, default=3); a = p.parse_args()
 b = load_npz(a.data)
 g = int(b["grid_size"]); split = b["split"]
 train_mask = split == "train"
@@ -12,7 +12,10 @@ C = int(y.max()) + 1
 ctx, n_params = {}, 0
 for i in range(3):
     f = b[f"features_{i}"]
-    x = np.concatenate([standardize(f, split), standardize(grid_mean_pool(f, g, 3), split)], axis=-1).astype(np.float64)
+    if a.window > 1:
+        x = np.concatenate([standardize(f, split), standardize(grid_mean_pool(f, g, a.window), split)], axis=-1).astype(np.float64)
+    else:  # own tile only, no context
+        x = standardize(f, split).astype(np.float64)
     xtr = x[train_mask].reshape(-1, x.shape[-1])
     W = np.zeros((x.shape[-1], C)); bias = np.zeros(C)
     Y = np.eye(C)[y]
