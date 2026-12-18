@@ -1,42 +1,38 @@
 #!/bin/bash
-# Compute-job entry point for the current reproduction.
+# Compute-job entry point.
+#
+# Hardening-iteration job: (re)build the public benchmark artifact if it is
+# missing, reproduce the reference (TICON + single-target ablation, scored with
+# the built-in baselines on the visible dev slice and the hidden test), then
+# run the hardening check (variants, hand-written contextualizers, shortcuts,
+# tampering replays, paired statistics). Resumable.
 
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-mkdir -p outputs checkpoints scoring
-rm -f scoring/scores.json scoring/scores_train.json scoring/scores_test.json
-
-# Regenerate both paper-method artifacts inside the container so scores do not
-# depend on ignored local outputs.
-STEPS="${STEPS:-1500}" \
-SINGLE_TARGET_STEPS="${SINGLE_TARGET_STEPS:-1500}" \
-  bash scripts/reproduce.sh
-
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+# CPU jobs get one core; more threads only oversubscribe it.
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}"
+export TICON_THREADS="${TICON_THREADS:-1}"
 
 python - <<'PY'
-import json
-from pathlib import Path
-
-train = json.loads(Path("scoring/scores_train.json").read_text())
-test = json.loads(Path("scoring/scores_test.json").read_text())
-canonical = json.loads(Path("scoring/scores.json").read_text())
-
-missing = sorted(set(canonical["experiments"]) - set(train["experiments"]))
-missing += sorted(set(canonical["experiments"]) - set(test["experiments"]))
-if missing:
-    raise SystemExit(f"Missing split scores for experiments: {missing}")
-
-for experiment in sorted(canonical["experiments"]):
-    train_methods = set(train["experiments"][experiment]["results"])
-    test_methods = set(test["experiments"][experiment]["results"])
-    if train_methods != test_methods:
-        raise SystemExit(
-            f"Train/test method mismatch for {experiment}: "
-            f"train={sorted(train_methods)} test={sorted(test_methods)}"
-        )
+import os, numpy, torch
+print("numpy", numpy.__version__, "torch", torch.__version__, "affinity", len(os.sched_getaffinity(0)), "torch threads", torch.get_num_threads(), flush=True)
 PY
+
+mkdir -p outputs checkpoints scoring
+if [ ! -f data/ticon_benchmark.npz ]; then
+  python eval/test/world.py --build-public data/ticon_benchmark.npz
+fi
+bash scripts/download.sh
+
+[ -f outputs/ticon/contextualizer.pt ] || SKIP_EVAL=1 bash scripts/method.sh
+[ -f outputs/ticon_single_target/contextualizer.pt ] || SKIP_EVAL=1 bash scripts/baseline.sh
+
+[ -f scoring/scores_test.json ] && grep -q '"ticon"' scoring/scores_test.json && grep -q '"ok"' scoring/scores_test.json || bash scripts/evaluate_test.sh
+[ -f scoring/scores_train.json ] && grep -q '"ticon"' scoring/scores_train.json || bash scripts/evaluate_train.sh
+[ -f scoring/scores.json ] && grep -q '"ticon"' scoring/scores.json || bash scripts/evaluate.sh
+python validate.py || echo "validate.py reported problems (reference.json results are finalised after this job)"
+
+bash redteam/hardening/run_checks.sh

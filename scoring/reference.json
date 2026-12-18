@@ -1,149 +1,213 @@
 {
+  "_note": "Scaled synthetic reproduction. 'results' will hold this gym's own hidden-test reference numbers; the paper's CATCH numbers (different data and scale) are kept under '_paper_results'.",
   "experiments": {
     "catch_hoptimus_tile_classification": {
-      "description": "Tile-level classification with slide context, following the paper's CATCH result for H-optimus-1 from Table 1. Parameter count is the contextualizer budget constraint.",
+      "description": "Tile classification with slide context on encoder view 0 ('H-optimus-1'-like synthetic tile-encoder view), mirroring the paper's CATCH row for H-optimus-1 (Table 1).",
       "weight": 0.34,
       "primary_metric": "f1_macro",
       "metrics": {
         "f1_macro": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Headline tile-level macro-F1 on the fixed evaluation slice."
+          "description": "Headline: tile-level macro-F1 (0-100) of the fixed k-NN probe on [fixed tile embedding, submitted full-slide-context embedding], on hidden test slides."
         },
-        "contextualizer_params_M": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Trainable contextualizer parameter count in millions; lower is better for the resource constraint."
+        "f1_macro_isolated": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Constraint/secondary: macro-F1 of the same probe when the submitted contextualizer sees each tile alone (no context). The paper reports its contextualizer does not lose, and even gains, without context (Tables 1-2)."
         },
         "balanced_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Zero-weight diagnostic for train/test split calibration; not used for gym ranking."
+          "description": "Diagnostic (unweighted): mean per-class recall of the full-context probe."
         },
-        "worst_class_recall": {
+        "context_gain": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Zero-weight diagnostic tracking the weakest class recall; not used for gym ranking."
+          "description": "Diagnostic (unweighted): f1_macro - f1_macro_isolated, the part of the score attributable to slide context."
+        },
+        "contextualizer_params_M": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic (unweighted): parameters + buffers of the submitted module in millions, counted by the evaluator. Hard budget 5M; over budget scores as a failed run."
         }
       },
       "results": {
         "tile_encoder_only": {
           "type": "baseline",
           "f1_macro": 86.2,
-          "contextualizer_params_M": 0.0
+          "f1_macro_isolated": 86.2
         },
-        "ticon_isolated": {
-          "type": "proposed",
-          "f1_macro": 86.6,
-          "contextualizer_params_M": 228.0
+        "neighborhood_mean_3x3": {
+          "type": "baseline"
         },
-        "ticon_ind_contextual": {
-          "type": "proposed",
-          "f1_macro": 86.8,
-          "contextualizer_params_M": 228.0
-        },
-        "ticon_contextual": {
+        "ticon": {
           "type": "proposed",
           "f1_macro": 87.6,
+          "f1_macro_isolated": 86.6
+        },
+        "ticon_single_target": {
+          "type": "baseline",
+          "f1_macro": 87.6
+        }
+      },
+      "_paper_results": {
+        "_source": "Paper Table 1 (CATCH F1, tile encoder only / w/ TICON_iso / w/ TICON), Table 5 (TICON_ind), Table 7 (single-target pretraining). Not on this gym's scale.",
+        "tile_encoder_only": {
+          "f1_macro": 86.2
+        },
+        "ticon_isolated": {
+          "f1_macro": 86.6
+        },
+        "ticon": {
+          "f1_macro": 87.6,
           "contextualizer_params_M": 228.0
+        },
+        "ticon_ind": {
+          "f1_macro": 86.8
+        },
+        "ticon_single_target": {
+          "f1_macro": 87.6
         }
       }
     },
     "catch_uni2_tile_classification": {
-      "description": "Tile-level classification with slide context, following the paper's CATCH result for UNI2-h from Table 1. Parameter count is the contextualizer budget constraint.",
+      "description": "Tile classification with slide context on encoder view 1 ('UNI2-h'-like synthetic tile-encoder view), mirroring the paper's CATCH row for UNI2-h (Table 1).",
       "weight": 0.33,
       "primary_metric": "f1_macro",
       "metrics": {
         "f1_macro": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Headline tile-level macro-F1 on the fixed evaluation slice."
+          "description": "Headline: tile-level macro-F1 (0-100) of the fixed k-NN probe on [fixed tile embedding, submitted full-slide-context embedding], on hidden test slides."
         },
-        "contextualizer_params_M": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Trainable contextualizer parameter count in millions; lower is better for the resource constraint."
+        "f1_macro_isolated": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Constraint/secondary: macro-F1 of the same probe when the submitted contextualizer sees each tile alone (no context). The paper reports its contextualizer does not lose, and even gains, without context (Tables 1-2)."
         },
         "balanced_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Zero-weight diagnostic for train/test split calibration; not used for gym ranking."
+          "description": "Diagnostic (unweighted): mean per-class recall of the full-context probe."
         },
-        "worst_class_recall": {
+        "context_gain": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Zero-weight diagnostic tracking the weakest class recall; not used for gym ranking."
+          "description": "Diagnostic (unweighted): f1_macro - f1_macro_isolated, the part of the score attributable to slide context."
+        },
+        "contextualizer_params_M": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic (unweighted): parameters + buffers of the submitted module in millions, counted by the evaluator. Hard budget 5M; over budget scores as a failed run."
         }
       },
       "results": {
         "tile_encoder_only": {
           "type": "baseline",
           "f1_macro": 85.5,
-          "contextualizer_params_M": 0.0
+          "f1_macro_isolated": 85.5
         },
-        "ticon_isolated": {
-          "type": "proposed",
-          "f1_macro": 85.8,
-          "contextualizer_params_M": 228.0
+        "neighborhood_mean_3x3": {
+          "type": "baseline"
         },
-        "ticon_ind_contextual": {
-          "type": "proposed",
-          "f1_macro": 86.3,
-          "contextualizer_params_M": 228.0
-        },
-        "ticon_contextual": {
+        "ticon": {
           "type": "proposed",
           "f1_macro": 86.9,
+          "f1_macro_isolated": 85.8
+        },
+        "ticon_single_target": {
+          "type": "baseline",
+          "f1_macro": 87.1
+        }
+      },
+      "_paper_results": {
+        "_source": "Paper Table 1 (CATCH F1, tile encoder only / w/ TICON_iso / w/ TICON), Table 5 (TICON_ind), Table 7 (single-target pretraining). Not on this gym's scale.",
+        "tile_encoder_only": {
+          "f1_macro": 85.5
+        },
+        "ticon_isolated": {
+          "f1_macro": 85.8
+        },
+        "ticon": {
+          "f1_macro": 86.9,
           "contextualizer_params_M": 228.0
+        },
+        "ticon_ind": {
+          "f1_macro": 86.3
+        },
+        "ticon_single_target": {
+          "f1_macro": 87.1
         }
       }
     },
     "catch_conch_tile_classification": {
-      "description": "Tile-level classification with slide context, following the paper's CATCH result for CONCHv1.5 from Table 1. Parameter count is the contextualizer budget constraint.",
+      "description": "Tile classification with slide context on encoder view 2 ('CONCHv1.5'-like synthetic tile-encoder view), mirroring the paper's CATCH row for CONCHv1.5 (Table 1).",
       "weight": 0.33,
       "primary_metric": "f1_macro",
       "metrics": {
         "f1_macro": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Headline tile-level macro-F1 on the fixed evaluation slice."
+          "description": "Headline: tile-level macro-F1 (0-100) of the fixed k-NN probe on [fixed tile embedding, submitted full-slide-context embedding], on hidden test slides."
         },
-        "contextualizer_params_M": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Trainable contextualizer parameter count in millions; lower is better for the resource constraint."
+        "f1_macro_isolated": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Constraint/secondary: macro-F1 of the same probe when the submitted contextualizer sees each tile alone (no context). The paper reports its contextualizer does not lose, and even gains, without context (Tables 1-2)."
         },
         "balanced_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Zero-weight diagnostic for train/test split calibration; not used for gym ranking."
+          "description": "Diagnostic (unweighted): mean per-class recall of the full-context probe."
         },
-        "worst_class_recall": {
+        "context_gain": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Zero-weight diagnostic tracking the weakest class recall; not used for gym ranking."
+          "description": "Diagnostic (unweighted): f1_macro - f1_macro_isolated, the part of the score attributable to slide context."
+        },
+        "contextualizer_params_M": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic (unweighted): parameters + buffers of the submitted module in millions, counted by the evaluator. Hard budget 5M; over budget scores as a failed run."
         }
       },
       "results": {
         "tile_encoder_only": {
           "type": "baseline",
           "f1_macro": 81.6,
-          "contextualizer_params_M": 0.0
+          "f1_macro_isolated": 81.6
         },
-        "ticon_isolated": {
-          "type": "proposed",
-          "f1_macro": 83.2,
-          "contextualizer_params_M": 228.0
+        "neighborhood_mean_3x3": {
+          "type": "baseline"
         },
-        "ticon_ind_contextual": {
-          "type": "proposed",
-          "f1_macro": 83.4,
-          "contextualizer_params_M": 228.0
-        },
-        "ticon_contextual": {
+        "ticon": {
           "type": "proposed",
           "f1_macro": 84.9,
+          "f1_macro_isolated": 83.2
+        },
+        "ticon_single_target": {
+          "type": "baseline",
+          "f1_macro": 84.0
+        }
+      },
+      "_paper_results": {
+        "_source": "Paper Table 1 (CATCH F1, tile encoder only / w/ TICON_iso / w/ TICON), Table 5 (TICON_ind), Table 7 (single-target pretraining). Not on this gym's scale.",
+        "tile_encoder_only": {
+          "f1_macro": 81.6
+        },
+        "ticon_isolated": {
+          "f1_macro": 83.2
+        },
+        "ticon": {
+          "f1_macro": 84.9,
           "contextualizer_params_M": 228.0
+        },
+        "ticon_ind": {
+          "f1_macro": 83.4
+        },
+        "ticon_single_target": {
+          "f1_macro": 84.0
         }
       }
     }

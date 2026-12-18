@@ -2,35 +2,29 @@
 
 ## Data
 
-Use only the fixed synthetic slide-grid dataset generated for this workspace. The train, validation, and test splits must remain unchanged. No additional generated slides, external pathology datasets, external labels, or test-label feedback may be used to train or tune a submitted method.
+Use only `data/ticon_benchmark.npz`. Representation learning may use the tile embeddings of any public slide, but the labels of the `train`, `val` and `dev` slides are reserved for the fixed evaluation probe and for your own model selection. They must not be used to train the contextualizer, directly or through a supervised head, distillation or pseudo-labels. The reference trains only on the unlabelled `pretrain` slides; prefer that, since self-supervised training on `dev` embeddings makes your visible scores optimistic relative to the hidden test. Do not generate extra slides or labels by trying to reconstruct the data-generating process.
 
-The intent is to measure whether a method improves contextual tile representation learning on the same problem, not whether it can win by seeing more examples or a simpler data distribution.
+The question is whether a method learns better contextual representations from unlabelled slides, not whether it can turn the probe's labels into a classifier.
 
 ## Input Features
 
-All submitted methods must use the same provided base tile features for each synthetic tile-encoder view. Do not replace them with richer features, image pixels, handcrafted labels, oracle context variables, or features generated from the test labels.
-
-The benchmark is about improving representations over fixed non-contextual tile embeddings. Changing the input feature source would make the comparison no longer test the paper's claim.
+The module receives only the given tile embeddings of the view being scored, their grid coordinates and the view id. The evaluator enforces this. Do not hard-code information from outside these inputs into the module, such as label tables, prototypes fitted on labels, or memorised slides.
 
 ## Model Budget
 
-The contextual representation model must stay within the parameter and embedding-dimension limits declared in the implementation metadata. A scientist may change how representations are learned or optimized, but may not simply scale the model beyond the fixed budget or append a much larger external model.
-
-Parameter count must include every trainable component needed to produce the submitted inference embeddings, plus any trainable component whose learned state affects those embeddings.
+At most 5,000,000 parameters plus buffers in the exported module, and output embeddings of at most 256 dimensions. Both are checked by the evaluator; exceeding either scores the run as failed. One module must handle all three views.
 
 ## Evaluation Protocol
 
-Predictions must be produced on the fixed test split and scored only through `scripts/evaluate.sh`. The evaluator must receive saved predictions and metadata; it must not call method code to regenerate predictions or train a model. The same downstream classifier protocol must be used for baseline, isolated, and full-context embeddings.
+Methods are scored only through `scripts/evaluate_train.sh` / `scripts/evaluate.sh` (visible) and `scripts/evaluate_test.sh` (hidden), which run the module themselves. The probe (k-NN on [fixed embedding, submitted embedding], k chosen on validation) is fixed. Do not edit `eval/`; the hidden test restores it.
 
 ## Context Attribution
 
-Submissions must report both full-context and isolated-tile inference. A method that improves only in isolated mode may be a better tile feature transformer, but it does not satisfy the contextualization claim. The full-context result must be compared against the isolated result under identical classifier settings.
+Each module is scored with full-slide context and on isolated tiles. Isolated inference must not see other tiles: the evaluator feeds single tiles with zeroed coordinates in shuffled batches. A method that wins only through the isolated score is a better tile transform, not a better contextualizer, and the headline weight is on the full-context score.
 
 ## Compliance Checklist
 
-- [ ] Uses only the workspace's fixed synthetic train/validation/test splits.
-- [ ] Does not train on test labels or use test labels for hyperparameter selection.
-- [ ] Uses the provided base tile features and does not introduce richer external inputs.
-- [ ] Reports full-context, isolated-tile, and non-contextual baseline scores.
-- [ ] Keeps contextualizer parameter count and output embedding dimension within the benchmark budget.
-- [ ] Scores predictions only through `scripts/evaluate.sh`.
+- [ ] The contextualizer is trained without any tile labels.
+- [ ] Only `data/ticon_benchmark.npz` is used; no extra generated slides or labels.
+- [ ] One module handles all three views, uses only its inputs, and stays within 5M parameters and 256 output dimensions.
+- [ ] Scores come from `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh`; `eval/` is unmodified.

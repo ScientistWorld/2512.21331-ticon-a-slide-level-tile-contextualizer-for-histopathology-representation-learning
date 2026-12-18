@@ -1,29 +1,15 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Comparison methods from the paper.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
+# * The non-contextual "tile encoder only" baseline (paper Table 1) and a fixed
+#   3x3 neighbourhood mean are built into both evaluators; they need no run.
+# * This script trains the paper's single-target ablation (Appendix A.1,
+#   Table 7): the same omni-input TICON trained to reconstruct only the input
+#   encoder's own embeddings, exported as outputs/ticon_single_target/.
 
-set -e
+set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-DATA_PATH="${1:-data/synthetic_ticon.npz}"
-OUTPUT_PATH="${2:-outputs/baseline_embeddings.npz}"
-
-if [ ! -f "$DATA_PATH" ]; then
-  python data/synthetic_ticon.py --output "$DATA_PATH"
-fi
-
-python baseline/export_baseline.py --data "$DATA_PATH" --output "$OUTPUT_PATH"
-bash scripts/evaluate.sh "$OUTPUT_PATH"
+NAME=ticon_single_target SINGLE_TARGET=1 SEED="${SEED:-13}" bash scripts/method.sh

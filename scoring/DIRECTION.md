@@ -2,22 +2,24 @@
 
 ## Research Problem
 
-This benchmark studies dense tile representation learning for slide-like grids. The central question is whether a reusable representation model can improve local tile predictions by incorporating neighboring and slide-level context from fixed tile embeddings.
+Dense tile representation learning for slide-like grids: can a reusable model, trained without labels, turn fixed per-tile embeddings from different tile encoders into embeddings that support better local tile decisions by using neighbouring and slide-level context?
 
 ## Core Contribution
 
-The paper's contribution is a contextual tile-embedding stage trained without tile labels, then reused for downstream local classification. Future work should improve this kind of contextual representation learning: how fixed tile embeddings are combined across a spatial grid, how unlabeled data can teach useful context, and how the resulting tile embeddings support downstream local decisions.
+The paper's contribution is a contextual tile-embedding stage that is learned without tile labels, shared across tile encoders, and reused for downstream local classification. Future work should improve this kind of contextual representation learning. Open questions include:
+
+- how fixed tile embeddings are combined across the grid and the slide;
+- which self-supervised signal teaches useful context;
+- how heterogeneous encoder views are unified;
+- how training scale, model capacity and train-short-test-long inference interact.
 
 ## Approach Scope
 
-Scientist agents should stay within the family of tile-embedding contextualizers. Valid work includes changing the representation-learning objective, spatial context model, optimization schedule, or how multiple synthetic tile-encoder views are combined. Methods may also improve the downstream probe protocol only if the same protocol is applied fairly to all compared embedding variants.
-
-The method must still operate over fixed per-tile embeddings and produce one output embedding per tile. It should preserve the distinction between full-context inference and isolated-tile inference so the contextual contribution remains measurable.
+Stay within label-free tile-embedding contextualizers. In scope: changing the self-supervised objective, the architecture of the contextualizer, the spatial or slide-level context model, the optimisation schedule, how the three views are combined during training, and fixed or learned non-neural context operators, as long as they are learned without labels and exported in the module format. The module must produce one embedding per tile, work on whole slides and on isolated tiles, and handle all three views.
 
 ## Out of Bounds
 
-- Replacing the task with end-to-end image classification or direct label prediction from raw synthetic generation variables.
-- Training a supervised model that bypasses self-supervised tile contextualization and maps base features directly to labels as the main contribution.
-- Increasing the data volume, feature richness, parameter budget, or embedding dimension beyond the fixed benchmark constraints.
-- Using test labels, oracle neighborhood labels, or synthetic-generation metadata that would not be available to a representation learner.
-- Reporting only aggregate slide labels or only isolated-tile performance, since the benchmark is about local tile embeddings with context.
+- Training on tile labels: supervised or semi-supervised heads, label-derived prototypes, or pseudo-labels from a label-trained model, exported as the "embedding".
+- Reconstructing or simulating the benchmark's data-generating process to create extra labelled data or hand-coded likelihoods.
+- Exceeding the parameter or output-dimension budget, or smuggling information into the module from outside its inputs.
+- Editing `eval/`, the probe, or the score files.

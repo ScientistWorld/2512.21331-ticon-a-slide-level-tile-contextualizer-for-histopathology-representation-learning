@@ -7,6 +7,8 @@ checkpoints/
 *.bin
 *.npy
 *.npz
+# public benchmark artifact (agent-authored data that fits in git)
+!data/ticon_benchmark.npz
 *.h5
 *.hdf5
 *.pkl
@@ -232,3 +234,6 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Claude Code session state (system file)
+.claude.json

@@ -1,26 +1,27 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
+# Fetch / verify everything this environment needs.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Estimated total download size: 0 GB (nothing is fetched from external sources)
+# Estimated disk usage: ~15 MB
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: 0 GB
-# Estimated disk usage after generation: <1 GB
-#
-# This reproduction uses deterministic synthetic feature grids, so there are
-# no external dataset or model downloads. The generated file is reproducible
-# from tracked code and is regenerated here when absent.
+# The benchmark is synthetic. Its public artifact, data/ticon_benchmark.npz
+# (int8 tile-embedding grids for the pretrain/train/val/dev slides, ~12 MB),
+# is committed to git as agent-authored data, so a fresh clone already has it;
+# this script only verifies its checksum. Hidden-test slides are generated in
+# memory by eval/test/ at scoring time and are never written to disk.
+# No pretrained models or external datasets are used.
 
-set -e
+set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-if [ ! -f data/synthetic_ticon.npz ]; then
-  python data/synthetic_ticon.py --output data/synthetic_ticon.npz
+DATA=data/ticon_benchmark.npz
+if [ ! -f "$DATA" ]; then
+  echo "error: $DATA is missing. It is tracked in git: restore it with 'git checkout -- $DATA'." >&2
+  exit 1
 fi
+if [ -f data/ticon_benchmark.sha256 ]; then
+  (cd data && sha256sum -c ticon_benchmark.sha256)
+fi
+echo "data ready: $DATA"

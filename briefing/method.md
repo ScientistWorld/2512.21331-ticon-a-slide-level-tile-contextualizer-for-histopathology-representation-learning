@@ -35,6 +35,26 @@ Secondary claims from the full paper include improved slide-level representation
 
 ## Paper Settings
 
-The reported full-scale model uses 11,000 TCGA WSIs for pretraining, 16 by 16 tile-grid candidates, three tile encoders (H-optimus-1, UNI2-h, and CONCHv1.5), a 6-layer transformer encoder, a 1-layer cross-decoder, embedding dimension 1536, masking ratio 75%, prediction ratio 25%, AdamW, batch size 1024, and 100K training iterations.
+The full-scale model pretrains on 11,000 TCGA WSIs (195K candidate 16 x 16 tile grids) with three tile encoders (H-optimus-1, UNI2-h, CONCHv1.5). The slide encoder has 6 ViT blocks (D = 1536, MLP ratio 4, 170M parameters) with 2D ALiBi, and the cross-decoder is 1 block of cross-attention + MLP (28M). Input and output projectors are 2-layer MLPs. Masking ratio is 75% and prediction ratio 25%. Training uses AdamW (0.9, 0.95), learning rate 2e-4, weight decay 0.05, batch 1024, 10K warmup and 100K iterations. Inference runs on whole slides (train-short-test-long).
 
-The scaled synthetic reproduction should preserve the computational steps above while reducing feature dimensions, grid counts, model width/depth, and training iterations as needed. Scaling down is acceptable only if the method remains a masked contextual tile-embedding model with shared contextualization, full-context and isolated inference modes, and an independent downstream tile-classification evaluation.
+## Scaled reproduction in this gym (`method/`)
+
+The gym keeps the paper's computational steps:
+
+- encoder-specific MLP input and output projectors;
+- a shared 6-block pre-norm ViT encoder with a final norm;
+- 2D ALiBi on Euclidean tile distances in tile units, with per-head slopes 2^(-8h/H);
+- a 1-block cross-attention decoder with learnable mask tokens;
+- 75% masking and 25% partial prediction;
+- a randomly sampled input view per iteration;
+- a multi-target cosine loss summed over the three views;
+- AdamW (0.9, 0.95) with lr 2e-4, weight decay 0.05 and 10% warmup;
+- train-short-test-long: random 8 x 8 crops at training, whole 16 x 16 slides at inference.
+
+It scales down the resources:
+
+- D = 96 with 6 heads;
+- 4,000 iterations of batch 64 on 360 unlabelled synthetic slides, with cosine decay after warmup (the paper does not state its decay);
+- about 0.85M parameters.
+
+The exported contextualizer is the input projectors plus the encoder. The single-target ablation (paper Appendix Table 7) is the same model trained to reconstruct only the input view.
