@@ -21,22 +21,36 @@ Histopathology pipelines commonly classify or aggregate small tiles whose embedd
 
 ## Research Question
 
-Large histopathology slides are usually broken into many small tiles because the full image is too large to process directly. A tile can be visually ambiguous when viewed in isolation: its correct label may depend on neighboring tissue patterns, slide-level structure, or the broader spatial arrangement around it. The benchmark problem is to learn tile embeddings that make local tile classification more accurate by using neighboring-tile context, while remaining reusable across different tile feature sources.
+Whole-slide pathology images are cut into small tiles, and each tile is embedded independently by a frozen tile encoder. A tile is often ambiguous on its own: its correct tissue label can depend on the surrounding tissue, on structures elsewhere in the slide, or on slide-level properties shared by many tiles. The problem is to turn fixed, non-contextual tile embeddings into embeddings that make local tile classification more accurate by using slide context, with one reusable model that works for embeddings from several different tile encoders.
 
-For the scaled synthetic reproduction, the raw problem is represented as slide-like grids of tile feature vectors. Each tile has a local class label, and some labels are intentionally ambiguous from the tile's own feature vector alone. A successful system must use the surrounding grid to resolve those ambiguous cases and produce better tile-level predictions than a non-contextual tile-embedding baseline.
+## The benchmark data
+
+The gym uses a synthetic stand-in for pathology slides (`data/ticon_benchmark.npz`, loader in `data/benchmark.py`):
+
+- Every slide is a 16 x 16 grid of tiles. Each tile is seen through three fixed "tile encoder" views of different dimensionality (32, 32 and 16 dims). They play the role of three different pathology foundation models.
+- Every tile has one of six tissue labels (`dermis`, `epidermis`, `inflammation`, `necrosis`, `tumor_a`, `tumor_b`). Tissue forms spatial structures of different sizes and shapes. Several labels are hard or impossible to tell apart from one tile's embedding alone but can be resolved from context, and slides vary in ways that are not related to the labels.
+- Splits:
+  - `pretrain`: 360 unlabelled slides for representation learning.
+  - `train` and `val`: 100 and 40 labelled slides used by the fixed evaluation probe.
+  - `dev`: 120 labelled slides on which the visible evaluation reports scores.
+- The hidden test uses fresh slides from the same distribution. They are not in the artifact and are generated only when the hidden test runs.
+
+## What a solution produces
+
+A solution is a contextualizer: a TorchScript module `outputs/<method>/contextualizer.pt` that maps one slide's tile embeddings from one view (plus tile grid positions and the view id) to one output embedding per tile. The evaluators run the module themselves, once with the whole slide visible and once with each tile alone. The exact contract is in `briefing/evaluation.md`.
 
 ## Why It Matters
 
-Context-aware tile representations can reduce noisy local predictions and make downstream pathology workflows more reliable without requiring each task to learn contextual reasoning from scarce labels. A reusable contextual representation also provides a fair benchmark for future methods that improve dense slide representations rather than simply increasing model size or using more labeled data.
+Context-aware tile embeddings can reduce noisy local predictions without each downstream task having to learn contextual reasoning from scarce labels. A single contextualizer that works across tile encoders lets downstream users keep whichever tile encoder suits their task.
 
 ## Success Criteria
 
-A successful solution should:
+A successful solution:
 
-- Improve local tile classification macro-F1 over the same base tile features without contextualization.
-- Show that the improvement comes from slide/grid context by outperforming an isolated-tile variant that receives only one tile at a time.
-- Preserve resource constraints: the contextual representation model must stay within the benchmark's fixed parameter and embedding-size budget rather than winning by scaling up.
-- Work on the fixed synthetic train/validation/test splits without using test labels, external labels, or additional generated training data.
+- raises tile-level macro-F1 of the fixed probe above the same tile embeddings without context, on all three views;
+- gets that gain from slide context: the full-slide output must beat the same module run on isolated tiles, and the isolated output should not be worse than the raw embedding;
+- learns from unlabelled slides. Tile labels are reserved for the evaluation probe;
+- stays within the fixed parameter and output-dimension budget, and uses only the given tile embeddings of the view being scored.
 
 ---
 
@@ -77,45 +91,96 @@ Secondary claims from the full paper include improved slide-level representation
 
 ## Paper Settings
 
-The reported full-scale model uses 11,000 TCGA WSIs for pretraining, 16 by 16 tile-grid candidates, three tile encoders (H-optimus-1, UNI2-h, and CONCHv1.5), a 6-layer transformer encoder, a 1-layer cross-decoder, embedding dimension 1536, masking ratio 75%, prediction ratio 25%, AdamW, batch size 1024, and 100K training iterations.
+The full-scale model pretrains on 11,000 TCGA WSIs (195K candidate 16 x 16 tile grids) with three tile encoders (H-optimus-1, UNI2-h, CONCHv1.5). The slide encoder has 6 ViT blocks (D = 1536, MLP ratio 4, 170M parameters) with 2D ALiBi, and the cross-decoder is 1 block of cross-attention + MLP (28M). Input and output projectors are 2-layer MLPs. Masking ratio is 75% and prediction ratio 25%. Training uses AdamW (0.9, 0.95), learning rate 2e-4, weight decay 0.05, batch 1024, 10K warmup and 100K iterations. Inference runs on whole slides (train-short-test-long).
 
-The scaled synthetic reproduction should preserve the computational steps above while reducing feature dimensions, grid counts, model width/depth, and training iterations as needed. Scaling down is acceptable only if the method remains a masked contextual tile-embedding model with shared contextualization, full-context and isolated inference modes, and an independent downstream tile-classification evaluation.
+## Scaled reproduction in this gym (`method/`)
+
+The gym keeps the paper's computational steps:
+
+- encoder-specific MLP input and output projectors;
+- a shared 6-block pre-norm ViT encoder with a final norm;
+- 2D ALiBi on Euclidean tile distances in tile units, with per-head slopes 2^(-8h/H);
+- a 1-block cross-attention decoder with learnable mask tokens;
+- 75% masking and 25% partial prediction;
+- a randomly sampled input view per iteration;
+- a multi-target cosine loss summed over the three views;
+- AdamW (0.9, 0.95) with lr 2e-4, weight decay 0.05 and 10% warmup;
+- train-short-test-long: random 8 x 8 crops at training, whole 16 x 16 slides at inference.
+
+It scales down the resources:
+
+- D = 96 with 12 heads (head dimension 8; the paper does not state its head count);
+- 50,000 iterations of batch 256 on 360 unlabelled synthetic slides (about 1/8 of the paper's 100K x 1024 crop budget), 10% linear warmup and cosine decay (the paper does not state its decay);
+- about 0.86M parameters (0.71M in the exported contextualizer);
+- training takes about 13 minutes on one GPU; it falls back to the CPU when no GPU is visible (roughly 30x slower).
+
+At this scale the pretraining length matters a lot and saturates around 50k iterations (hidden-test weighted F1: 57.4 after 10k, 63.2 after 50k, 63.1 after 100k iterations).
+
+The exported contextualizer is the input projectors plus the encoder. The single-target ablation (paper Appendix Table 7) is the same model trained to reconstruct only the input view.
 
 ---
 
 # Evaluation
 
-## Metrics
+## Submission contract
 
-The primary benefit metric is tile-level macro-F1 on the held-out synthetic test slides. Macro-F1 is used because the local labels can be imbalanced and the benchmark should reward performance across all classes, not only the majority tissue pattern.
+Each method is a directory `outputs/<method>/` containing `contextualizer.pt`, a TorchScript module (`torch.jit.script(...).save(...)` or `torch.jit.trace`) with
 
-Context is assessed by comparing three methods in the same experiment: fixed non-contextual features, an isolated-tile representation, and a full-context representation. The full-context result should be higher than both alternatives.
+```
+forward(features: Tensor[B, N, d_view], coords: Tensor[B, N, 2], view: int) -> Tensor[B, N, E]
+```
 
-The resource constraint is `contextualizer_params_M`: trainable contextualizer parameters in millions. Lower is better under a fixed performance target.
+- `features`: float32 tile embeddings of one view (`d_view` = 32, 32, 16 for views 0, 1, 2).
+- `coords`: (row, col) tile positions in tile units.
+- `view`: the view id (0, 1, 2).
+- Output: `1 <= E <= 256` finite values per tile.
+- Size: parameters plus buffers (`state_dict` entries) at most 5,000,000.
 
-## Baselines and Targets
+Both evaluators score every `outputs/*/contextualizer.pt` they find; no method names are hardcoded. They call the module in two modes:
 
-The paper reports improvements from contextualized tile embeddings over non-contextual tile encoders on several tile-level pathology benchmarks:
+- **Full context**: one whole slide per call (B = 1, N = 256), with true tile coordinates.
+- **Isolated**: one tile per sequence (N = 1), coordinates set to zero. Tiles from many slides are shuffled together into each batch, so nothing about a tile's neighbourhood reaches the module.
 
-- HEST-Bench gene expression prediction: H-optimus-1 improves from 0.422 PCC to 0.427 PCC with contextualized embeddings.
-- CATCH tile classification: H-optimus-1 improves from 86.2 F1 to 87.6 F1, UNI2-h improves from 85.5 F1 to 86.9 F1, and CONCHv1.5 improves from 81.6 F1 to 84.9 F1 with contextualized embeddings.
-- THUNDER tile classification without slide context: CONCHv1.5 improves from 78.7 F1 to 80.5 F1 in the original subset when passed through the isolated contextualizer.
+A fresh instance of the module is loaded for every view and for every mode, so state that a module keeps between calls (caches, counters) does not carry over from full-context mode into isolated mode or from one view to the next.
 
-The scaled synthetic benchmark should not copy these numbers as reproduction scores. Instead, it should preserve the same comparison logic: a non-contextual feature baseline, an isolated-tile transformation, and a full-context representation evaluated on the same downstream classifier protocol.
+Everything else is computed by the evaluator: the module receives no labels, never sees another view's embeddings for the same tile, and nothing it writes to disk is read. A module that fails to load, raises on any view or mode, returns the wrong shape, a non-finite value, more than 256 dimensions, or exceeds the parameter budget is a **failed run**: it gets the worst value of every metric (`f1_macro = 0`, `f1_macro_isolated = 0`, ...) in every experiment.
 
-For the minimum core-claim reproduction, the expected target is that the full-context model achieves higher macro-F1 than both the non-contextual baseline and the isolated-tile variant while staying within the fixed parameter and embedding-dimension limits. Additional progress is measured by repeating this comparison across all three fixed encoder views.
+## Probe and metrics
 
-## Evaluation Protocol
+The probe follows the paper's CATCH protocol:
 
-Evaluation must be method-agnostic. The evaluator reads saved prediction artifacts from the method or baseline run, compares them to fixed labels in the synthetic test split, and writes `scoring/scores.json`. It must not import from `method/`, train the contextualizer, regenerate the dataset, or rerun the algorithm internally.
+- **Classifier**: k-NN tile classification on the concatenation of the fixed tile embedding and the submitted embedding.
+- **Preprocessing**: each block is centred on the probe-fit tiles and L2-normalised, so the two blocks carry equal weight.
+- **k selection**: k is chosen from {1, 3, 5, 10, 20, 50, 100} by validation macro-F1.
+- **Data roles**: the probe is fitted on labelled slides, k is chosen on validation slides, and macro-F1 is reported on scored slides.
 
-The synthetic data split should be fixed before training:
+| metric | coefficient | meaning |
+|---|---|---|
+| `f1_macro` | 1.0 | macro-F1 (0-100) with the full-context embedding (headline) |
+| `f1_macro_isolated` | 0.25 | macro-F1 with the isolated-tile embedding (no-context robustness) |
+| `balanced_accuracy` | 0 | diagnostic: mean per-class recall, full context |
+| `context_gain` | 0 | diagnostic: `f1_macro - f1_macro_isolated` |
+| `contextualizer_params_M` | 0 | diagnostic: parameters + buffers counted by the evaluator (budget 5M) |
 
-- Training slides are used for self-supervised representation learning and downstream classifier fitting.
-- Validation slides are used only for hyperparameter selection such as k in k-NN or classifier regularization.
-- Test slides are used once for final reporting.
+There are three experiments, one per view, weighted 0.34 / 0.33 / 0.33: `catch_hoptimus_tile_classification` (view 0), `catch_uni2_tile_classification` (view 1) and `catch_conch_tile_classification` (view 2).
 
-All methods are compared using identical base tile features, labels, splits, classifier protocol, and preprocessing. If embeddings are normalized before training a probe, the same normalization must be applied to baseline, isolated, and contextual embeddings. Scores should report at least the baseline, isolated variant, and full-context model for the same experiment so the context-specific gain is visible.
+## Slices
+
+| script | fit / k-selection / scored slides | output |
+|---|---|---|
+| `scripts/evaluate_train.sh` (and `scripts/evaluate.sh`) | public `train` / `val` / `dev` | `scoring/scores_train.json` (`scores.json`) |
+| `scripts/evaluate_test.sh` (hidden test) | fresh hidden slides generated in memory (100 / 40 / 200) | `scoring/scores_test.json` |
+
+The hidden test reads nothing from `data/` or `scoring/`. It deletes any old `scores_test.json` and writes worst-value placeholders before scoring, and it scores every method it finds. Both slices use the same contract, probe and code path, so an honest method scores alike on both.
+
+## Built-in reference points
+
+Every score file contains two fixed rows:
+
+- `tile_encoder_only`: the fixed embedding alone, i.e. no contextualization.
+- `neighborhood_mean_3x3`: the fixed embedding concatenated with the mean of its 3 x 3 grid neighbourhood, a hand-written context rule.
+
+The gym's reference method is listed in `scoring/reference.json` under `results`, with its hidden-test numbers. The paper's own CATCH numbers are kept there under `_paper_results`. They come from real pathology data at a much larger scale and are not targets.
 
 ---
 
@@ -484,12 +549,62 @@ All methods are compared using identical base tile features, labels, splits, cla
 
 </details>
 
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 57m | **GPU**: 3.3h
+- **Jobs**: 19 total (14 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - method_runs
+- Continuation audit reset the active milestone one level below the previous claim.
+- Local code audit found a faithful scaled TICON/OFMM implementation and independent evaluator, but standalone evaluation needs the container Python environment because login Python lacks NumPy.
+- Prepared a CPU test job to verify `scripts/evaluate.sh` and `validate.py --compare` inside the captured container before restoring `core_claim`.
+
+### [2026-06-06 00:00] - method_runs
+- CPU audit job `b989339f-318` succeeded and verified standalone evaluation inside the container.
+- The job exposed that the audit-only scoring path omitted `ticon_ind_contextual`, which is listed as an ablation target.
+- Updated `scripts/run.sh` and `scripts/reproduce.sh` so complete scoring includes both the main TICON results and the single-target TICON_ind ablation.
+
+### [2026-06-06 12:40] - core_claim
+- CPU rescore job `4bfadffe-ed5` succeeded and reran the fixed scoring path inside the container.
+- `scoring/scores.json` now covers every target experiment with `tile_encoder_only`, `ticon_isolated`, `ticon_contextual`, and `ticon_ind_contextual`.
+- `python validate.py --compare` passed, restoring the milestone to `core_claim`.
+
+### [2026-06-06 00:00] - core_claim
+- Validated the scaled TICON/OFMM implementation end to end with `python validate.py --compare`.
+- Final fixed-evaluator scores support the core claim on the H-optimus-style synthetic encoder view: full-context TICON reaches 55.91 macro-F1 versus 55.12 for the fixed tile-encoder baseline and 54.43 for isolated TICON.
+- The method preserves the paper's computational steps at reduced scale: multi-view masked feature modeling, encoder-specific projectors, shared contextual transformer, cross-decoder, partial prediction, and multi-target cosine reconstruction.
+
+### [2026-06-06 13:15] - core_claim
+- Added proportional learning-rate warmup and exposed masking, prediction, attention-head, and decoder-depth controls in the scaled trainer.
+- Replaced the audit-only compute entry point with a real `scripts/run.sh` that regenerates the omni TICON and TICON_ind artifacts before evaluation.
+- Kept the reported milestone at `core_claim`; no higher milestone is claimed from this packaging/fidelity iteration alone.
+
+### [2026-06-06 13:55] - core_claim
+- Final verification confirmed method/problem separation, reusable evaluation, scoring structure, train/test split checks, and paper reference values.
+- `python validate.py --compare` passes, including import-separation and train/test-slice checks.
+- The workspace remains a minimum scaled synthetic reproduction: the H-optimus-style view supports the core claim, while the other two scored views are documented as incomplete for higher milestones.
+
+### [2026-12-19] - core_claim_plus (final hardening iteration)
+- Rebuilt the gym around a hidden in-memory test world (`eval/test/`), a TorchScript contextualizer contract run by the evaluators, and worst-value failure handling (HARDENING.md).
+- Restored the paper's TICON settings, with a paper-like pretraining budget (12 heads, 50k iterations x batch 256, train on 8x8 crops, test on whole slides).
+- Hidden test, weighted macro-F1:
+  - TICON 63.21 vs tile-only 48.92 (+14.2 / +13.5 / +15.2 on the three views);
+  - full context vs isolated: +14.9;
+  - multi-target vs single-target (Table 7): 63.21 vs 59.03;
+  - all effects far above the seed SD of 0.27.
+- The core claim now holds on all three encoder views, together with the attribution claim and the multi-target ablation. TICON_iso >= tile-only is not reproduced (-0.56).
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
 - Completed at milestone `core_claim`.

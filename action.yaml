@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: core_claim
-notes: "Follow-up hardening job (~2h): look for TICON-family variants that beat the reference (63.21 hidden-test weighted F1; 100k steps and D=192 did not): 2-seed ensemble, slide-level content pooling on TICON embeddings, 90% masking, 12x12 and 16x16 pretraining crops; plus ablations of the generator-aware hand rule (69.05). Reference pipeline and run_checks steps are skipped (already done)."
+milestone: core_claim_plus
+notes: "Hardening complete (HARDENING.md). Hidden in-memory test world in eval/test; TorchScript contract run by the evaluators (fresh instance per view/mode, own param count, worst values on any failure). Hidden test weighted F1: TICON 63.21 (seeds SD 0.27) vs single-target 59.03, best fixed rule 58.04, 3x3 mean 57.13, tile-only 48.92; better variants +0.67/+0.66 (paired CI > 0); every tampering/broken/forged case neutralised. Left: label-trained probe (70.0) and hidden-generator hand rule (69.1), both out of scope and documented with ablation. scripts/run.sh reproduces the reference (1 GPU). validate.py passes."

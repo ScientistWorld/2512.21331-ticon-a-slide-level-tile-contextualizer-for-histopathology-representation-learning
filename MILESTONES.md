@@ -45,4 +45,4 @@
 - The core claim now holds on all three encoder views, together with the attribution claim and the multi-target ablation. TICON_iso >= tile-only is not reproduced (-0.56).
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`: the core claim and the attribution claim hold on all three views, and the multi-target > single-target ablation holds. Slide-level, HEST and unseen-encoder experiments are out of scope at this scale.
+- Completed at milestone `core_claim`.
