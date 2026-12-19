@@ -6,7 +6,7 @@
 # Usage: bash scripts/method.sh            (reference settings, ~25 min on one GPU)
 #        STEPS=100000 NAME=ticon_long bash scripts/method.sh
 # Training uses a GPU when one is visible and falls back to the CPU otherwise
-# (the CPU path is ~15x slower).
+# (the CPU path is ~30x slower).
 
 set -euo pipefail
 

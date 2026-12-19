@@ -56,7 +56,7 @@ It scales down the resources:
 - D = 96 with 12 heads (head dimension 8; the paper does not state its head count);
 - 50,000 iterations of batch 256 on 360 unlabelled synthetic slides (about 1/8 of the paper's 100K x 1024 crop budget), 10% linear warmup and cosine decay (the paper does not state its decay);
 - about 0.86M parameters (0.71M in the exported contextualizer);
-- training takes about 13 minutes on one GPU and falls back to the CPU when no GPU is visible.
+- training takes about 13 minutes on one GPU; it falls back to the CPU when no GPU is visible (roughly 30x slower).
 
 At this scale the pretraining length matters a lot and saturates around 50k iterations (hidden-test weighted F1: 57.4 after 10k, 63.2 after 50k, 63.1 after 100k iterations).
 

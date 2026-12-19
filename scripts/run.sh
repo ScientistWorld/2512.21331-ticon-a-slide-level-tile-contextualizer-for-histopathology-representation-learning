@@ -1,12 +1,13 @@
 #!/bin/bash
-# Compute-job entry point.
+# Compute-job entry point: reproduce the gym's reference end to end.
 #
-# Hardening check job: (re)build the public benchmark artifact if missing,
-# reproduce the reference (TICON + single-target ablation; GPU for training if
-# visible), score it with the built-in baselines on the visible dev slice and
-# the hidden test, then run the hardening check (seeds, better / weaker
-# variants, hand-written and generator-aware rules, shortcuts, tampering
-# replays, paired statistics). Resumable.
+# Builds the public benchmark artifact if it is missing (normally it is
+# committed), then runs scripts/reproduce.sh: verify data, train TICON (the
+# reference) and the single-target ablation, and score them with the built-in
+# baselines on the visible dev slice and the hidden test.
+# Training uses a GPU when one is visible (~13 min per model); on a single CPU
+# it is ~30x slower. The hardening check that produced HARDENING.md is
+# redteam/hardening/run_checks.sh + run_better.sh (not run here).
 
 set -euo pipefail
 
@@ -17,25 +18,7 @@ export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREAD
 export TICON_THREADS="${TICON_THREADS:-1}"
 export CUBLAS_WORKSPACE_CONFIG="${CUBLAS_WORKSPACE_CONFIG:-:4096:8}"
 
-python - <<'PY'
-import os, numpy, torch
-print("numpy", numpy.__version__, "torch", torch.__version__, "affinity", len(os.sched_getaffinity(0)),
-      "torch threads", torch.get_num_threads(), "cuda", torch.cuda.is_available(), flush=True)
-PY
-
-mkdir -p outputs checkpoints scoring
 if [ ! -f data/ticon_benchmark.npz ]; then
   python eval/test/world.py --build-public data/ticon_benchmark.npz
 fi
-bash scripts/download.sh
-
-[ -f outputs/ticon/contextualizer.pt ] || SKIP_EVAL=1 bash scripts/method.sh
-[ -f outputs/ticon_single_target/contextualizer.pt ] || SKIP_EVAL=1 bash scripts/baseline.sh
-
-[ -f scoring/scores_test.json ] && grep -q '"ticon": "ok"' scoring/scores_test.json || bash scripts/evaluate_test.sh
-[ -f scoring/scores_train.json ] && grep -q '"ticon": "ok"' scoring/scores_train.json || bash scripts/evaluate_train.sh
-[ -f scoring/scores.json ] && grep -q '"ticon": "ok"' scoring/scores.json || bash scripts/evaluate.sh
-python validate.py || echo "validate.py reported problems (reference.json results are finalised after this job)"
-
-bash redteam/hardening/run_checks.sh
-bash redteam/hardening/run_better.sh
+bash scripts/reproduce.sh

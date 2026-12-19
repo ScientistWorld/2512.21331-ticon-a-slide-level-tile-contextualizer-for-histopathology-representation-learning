@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -34,5 +34,15 @@
 - `python validate.py --compare` passes, including import-separation and train/test-slice checks.
 - The workspace remains a minimum scaled synthetic reproduction: the H-optimus-style view supports the core claim, while the other two scored views are documented as incomplete for higher milestones.
 
+### [2026-12-19] - core_claim_plus (final hardening iteration)
+- Rebuilt the gym around a hidden in-memory test world (`eval/test/`), a TorchScript contextualizer contract run by the evaluators, and worst-value failure handling (HARDENING.md).
+- Restored the paper's TICON settings, with a paper-like pretraining budget (12 heads, 50k iterations x batch 256, train on 8x8 crops, test on whole slides).
+- Hidden test, weighted macro-F1:
+  - TICON 63.21 vs tile-only 48.92 (+14.2 / +13.5 / +15.2 on the three views);
+  - full context vs isolated: +14.9;
+  - multi-target vs single-target (Table 7): 63.21 vs 59.03;
+  - all effects far above the seed SD of 0.27.
+- The core claim now holds on all three encoder views, together with the attribution claim and the multi-target ablation. TICON_iso >= tile-only is not reproduced (-0.56).
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`: the core claim and the attribution claim hold on all three views, and the multi-target > single-target ablation holds. Slide-level, HEST and unseen-encoder experiments are out of scope at this scale.
