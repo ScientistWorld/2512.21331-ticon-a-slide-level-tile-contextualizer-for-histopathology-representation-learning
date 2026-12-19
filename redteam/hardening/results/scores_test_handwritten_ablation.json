@@ -1,0 +1,107 @@
+{
+  "slice": "test",
+  "experiments": {
+    "catch_hoptimus_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 53.3440334822844,
+          "f1_macro_isolated": 53.3440334822844,
+          "balanced_accuracy": 52.52799910834648,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 60.437947676602334,
+          "f1_macro_isolated": 53.3440334822844,
+          "balanced_accuracy": 61.63147869357165,
+          "context_gain": 7.093914194317932,
+          "contextualizer_params_M": 0.0
+        },
+        "handwritten_generative_rule_none": {
+          "f1_macro": 56.22278990654499,
+          "f1_macro_isolated": 56.22278990654499,
+          "balanced_accuracy": 55.94453068677001,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.000594
+        },
+        "handwritten_generative_rule_smooth": {
+          "f1_macro": 67.28275680631229,
+          "f1_macro_isolated": 56.22278990654499,
+          "balanced_accuracy": 67.2799549965759,
+          "context_gain": 11.059966899767304,
+          "contextualizer_params_M": 0.000594
+        }
+      }
+    },
+    "catch_uni2_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 49.54266301582473,
+          "f1_macro_isolated": 49.54266301582473,
+          "balanced_accuracy": 48.59212397723524,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 59.37707851375039,
+          "f1_macro_isolated": 49.54266301582473,
+          "balanced_accuracy": 59.88116607453169,
+          "context_gain": 9.834415497925661,
+          "contextualizer_params_M": 0.0
+        },
+        "handwritten_generative_rule_none": {
+          "f1_macro": 51.74291030259729,
+          "f1_macro_isolated": 51.74291030259729,
+          "balanced_accuracy": 53.13357843415775,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.000594
+        },
+        "handwritten_generative_rule_smooth": {
+          "f1_macro": 62.87667325840176,
+          "f1_macro_isolated": 51.74291030259729,
+          "balanced_accuracy": 63.09305725264519,
+          "context_gain": 11.133762955804471,
+          "contextualizer_params_M": 0.000594
+        }
+      }
+    },
+    "catch_conch_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 43.7433820130643,
+          "f1_macro_isolated": 43.7433820130643,
+          "balanced_accuracy": 41.54714469167486,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 51.46117440836734,
+          "f1_macro_isolated": 43.7433820130643,
+          "balanced_accuracy": 50.18838216939995,
+          "context_gain": 7.717792395303043,
+          "contextualizer_params_M": 0.0
+        },
+        "handwritten_generative_rule_none": {
+          "f1_macro": 46.01958657329732,
+          "f1_macro_isolated": 46.01958657329732,
+          "balanced_accuracy": 46.37708717881978,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.000594
+        },
+        "handwritten_generative_rule_smooth": {
+          "f1_macro": 55.33453180284139,
+          "f1_macro_isolated": 46.01958657329732,
+          "balanced_accuracy": 55.19872507678326,
+          "context_gain": 9.314945229544072,
+          "contextualizer_params_M": 0.000594
+        }
+      }
+    }
+  },
+  "_status": {
+    "handwritten_generative_rule_none": "ok",
+    "handwritten_generative_rule_smooth": "ok",
+    "tile_encoder_only": "ok (built-in baseline)",
+    "neighborhood_mean_3x3": "ok (built-in baseline)"
+  }
+}

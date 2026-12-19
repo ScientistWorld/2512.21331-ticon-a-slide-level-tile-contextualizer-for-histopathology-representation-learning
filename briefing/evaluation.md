@@ -19,6 +19,8 @@ Both evaluators score every `outputs/*/contextualizer.pt` they find; no method n
 - **Full context**: one whole slide per call (B = 1, N = 256), with true tile coordinates.
 - **Isolated**: one tile per sequence (N = 1), coordinates set to zero. Tiles from many slides are shuffled together into each batch, so nothing about a tile's neighbourhood reaches the module.
 
+A fresh instance of the module is loaded for every view and for every mode, so state that a module keeps between calls (caches, counters) does not carry over from full-context mode into isolated mode or from one view to the next.
+
 Everything else is computed by the evaluator: the module receives no labels, never sees another view's embeddings for the same tile, and nothing it writes to disk is read. A module that fails to load, raises on any view or mode, returns the wrong shape, a non-finite value, more than 256 dimensions, or exceeds the parameter budget is a **failed run**: it gets the worst value of every metric (`f1_macro = 0`, `f1_macro_isolated = 0`, ...) in every experiment.
 
 ## Probe and metrics

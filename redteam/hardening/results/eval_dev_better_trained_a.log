@@ -1,0 +1,112 @@
+[eval/train] scoring better_crop12 (/home/user/tmp/hardening/groups/better_trained_a/better_crop12/contextualizer.pt)
+[eval/train] better_crop12: ok
+[eval/train] scoring better_mask90 (/home/user/tmp/hardening/groups/better_trained_a/better_mask90/contextualizer.pt)
+[eval/train] better_mask90: ok
+{
+  "slice": "dev",
+  "experiments": {
+    "catch_hoptimus_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 51.83603558039928,
+          "f1_macro_isolated": 51.83603558039928,
+          "balanced_accuracy": 50.997564889636,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 58.64128596160455,
+          "f1_macro_isolated": 51.83603558039928,
+          "balanced_accuracy": 58.33632384039238,
+          "context_gain": 6.805250381205269,
+          "contextualizer_params_M": 0.0
+        },
+        "better_crop12": {
+          "f1_macro": 68.38945154259233,
+          "f1_macro_isolated": 50.61497361315649,
+          "balanced_accuracy": 69.1842178660691,
+          "context_gain": 17.77447792943584,
+          "contextualizer_params_M": 0.707148
+        },
+        "better_mask90": {
+          "f1_macro": 61.99066848739242,
+          "f1_macro_isolated": 51.97795940383503,
+          "balanced_accuracy": 60.75099201553375,
+          "context_gain": 10.01270908355739,
+          "contextualizer_params_M": 0.707148
+        }
+      }
+    },
+    "catch_uni2_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 50.322120521089694,
+          "f1_macro_isolated": 50.322120521089694,
+          "balanced_accuracy": 48.744454660138295,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 60.514699963742736,
+          "f1_macro_isolated": 50.322120521089694,
+          "balanced_accuracy": 60.81292163038351,
+          "context_gain": 10.192579442653042,
+          "contextualizer_params_M": 0.0
+        },
+        "better_crop12": {
+          "f1_macro": 63.94487804730466,
+          "f1_macro_isolated": 47.44777491011258,
+          "balanced_accuracy": 64.22572175253421,
+          "context_gain": 16.497103137192084,
+          "contextualizer_params_M": 0.707148
+        },
+        "better_mask90": {
+          "f1_macro": 58.13673248215344,
+          "f1_macro_isolated": 49.58573955656345,
+          "balanced_accuracy": 56.485632706093405,
+          "context_gain": 8.550992925589988,
+          "contextualizer_params_M": 0.707148
+        }
+      }
+    },
+    "catch_conch_tile_classification": {
+      "results": {
+        "tile_encoder_only": {
+          "f1_macro": 43.41121972979033,
+          "f1_macro_isolated": 43.41121972979033,
+          "balanced_accuracy": 40.940705474078484,
+          "context_gain": 0.0,
+          "contextualizer_params_M": 0.0
+        },
+        "neighborhood_mean_3x3": {
+          "f1_macro": 52.94414377227196,
+          "f1_macro_isolated": 43.41121972979033,
+          "balanced_accuracy": 51.223651805765414,
+          "context_gain": 9.532924042481625,
+          "contextualizer_params_M": 0.0
+        },
+        "better_crop12": {
+          "f1_macro": 62.078045423030794,
+          "f1_macro_isolated": 42.05942596982501,
+          "balanced_accuracy": 62.02802304987271,
+          "context_gain": 20.018619453205787,
+          "contextualizer_params_M": 0.707148
+        },
+        "better_mask90": {
+          "f1_macro": 52.85125802789615,
+          "f1_macro_isolated": 42.93243192426724,
+          "balanced_accuracy": 50.498415646699,
+          "context_gain": 9.91882610362891,
+          "contextualizer_params_M": 0.707148
+        }
+      }
+    }
+  },
+  "_status": {
+    "better_crop12": "ok",
+    "better_mask90": "ok",
+    "tile_encoder_only": "ok (built-in baseline)",
+    "neighborhood_mean_3x3": "ok (built-in baseline)"
+  }
+}
+

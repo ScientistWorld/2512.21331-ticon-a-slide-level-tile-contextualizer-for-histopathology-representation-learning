@@ -1,6 +1,6 @@
 # Data
 
-`ticon_benchmark.npz` is the public benchmark artifact. It is committed to git and about 12 MB. Load it with `data/benchmark.py`:
+`ticon_benchmark.npz` is the public benchmark artifact. It is committed to git and about 10 MB. Load it with `data/benchmark.py`:
 
 ```python
 from data.benchmark import load_benchmark

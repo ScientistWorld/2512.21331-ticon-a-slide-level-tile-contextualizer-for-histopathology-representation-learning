@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Final hardening check in world E (chosen by the sweep: TICON 50k-b256 64.3 vs best fixed rule 59.1 on dev). Rebuild public artifact, train reference TICON + single-target (12 heads, 50k steps, batch 256, GPU), score test/train, then run_checks: seeds 14/15, weaker (untrained, 10k, no-context), better (D=192; 100k steps last), fixed + generator-aware hand rules, shortcuts incl. cache replay, tampering replays, paired bootstrap. Resumable."
+notes: "Follow-up hardening job (~2h): look for TICON-family variants that beat the reference (63.21 hidden-test weighted F1; 100k steps and D=192 did not): 2-seed ensemble, slide-level content pooling on TICON embeddings, 90% masking, 12x12 and 16x16 pretraining crops; plus ablations of the generator-aware hand rule (69.05). Reference pipeline and run_checks steps are skipped (already done)."

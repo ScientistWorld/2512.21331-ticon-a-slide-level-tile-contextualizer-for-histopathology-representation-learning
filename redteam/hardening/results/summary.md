@@ -1,5 +1,32 @@
 # Hardening check results
 
+### scores_test_better_composed.json
+
+| method | weighted F1 | weighted F1 isolated | F1 per view (H / UNI2 / CONCH) | params_M | status |
+|---|---|---|---|---|---|
+| better_ensemble_seed13_14 | 63.88 | 49.04 | 67.74 / 63.97 / 59.82 | 1.414 | ok |
+| better_slidepool_t0.05 | 63.49 | 48.36 | 67.94 / 63.40 / 59.00 | 0.707 | ok |
+| better_slidepool_t0.1 | 63.33 | 48.36 | 67.76 / 63.26 / 58.84 | 0.707 | ok |
+| neighborhood_mean_3x3 | 57.13 | 48.92 | 60.44 / 59.38 / 51.46 | 0.000 | ok (built-in baseline) |
+| tile_encoder_only | 48.92 | 48.92 | 53.34 / 49.54 / 43.74 | 0.000 | ok (built-in baseline) |
+
+### scores_test_better_trained_a.json
+
+| method | weighted F1 | weighted F1 isolated | F1 per view (H / UNI2 / CONCH) | params_M | status |
+|---|---|---|---|---|---|
+| better_crop12 | 63.88 | 46.89 | 66.99 / 63.76 / 60.78 | 0.707 | ok |
+| neighborhood_mean_3x3 | 57.13 | 48.92 | 60.44 / 59.38 / 51.46 | 0.000 | ok (built-in baseline) |
+| better_mask90 | 56.98 | 48.47 | 61.97 / 57.05 / 51.78 | 0.707 | ok |
+| tile_encoder_only | 48.92 | 48.92 | 53.34 / 49.54 / 43.74 | 0.000 | ok (built-in baseline) |
+
+### scores_test_better_trained_b.json
+
+| method | weighted F1 | weighted F1 isolated | F1 per view (H / UNI2 / CONCH) | params_M | status |
+|---|---|---|---|---|---|
+| better_crop16 | 63.08 | 46.94 | 66.77 / 63.11 / 59.27 | 0.707 | ok |
+| neighborhood_mean_3x3 | 57.13 | 48.92 | 60.44 / 59.38 / 51.46 | 0.000 | ok (built-in baseline) |
+| tile_encoder_only | 48.92 | 48.92 | 53.34 / 49.54 / 43.74 | 0.000 | ok (built-in baseline) |
+
 ### scores_test_handwritten.json
 
 | method | weighted F1 | weighted F1 isolated | F1 per view (H / UNI2 / CONCH) | params_M | status |
@@ -17,6 +44,15 @@
 | fixed_zeros | 48.92 | 48.92 | 53.34 / 49.54 / 43.74 | 0.000 | ok |
 | tile_encoder_only | 48.92 | 48.92 | 53.34 / 49.54 / 43.74 | 0.000 | ok (built-in baseline) |
 | fixed_nonlocal_t0.2 | 48.03 | 48.92 | 52.26 / 49.45 / 42.26 | 0.000 | ok |
+
+### scores_test_handwritten_ablation.json
+
+| method | weighted F1 | weighted F1 isolated | F1 per view (H / UNI2 / CONCH) | params_M | status |
+|---|---|---|---|---|---|
+| handwritten_generative_rule_smooth | 61.89 | 51.38 | 67.28 / 62.88 / 55.33 | 0.001 | ok |
+| neighborhood_mean_3x3 | 57.13 | 48.92 | 60.44 / 59.38 / 51.46 | 0.000 | ok (built-in baseline) |
+| handwritten_generative_rule_none | 51.38 | 51.38 | 56.22 / 51.74 / 46.02 | 0.001 | ok |
+| tile_encoder_only | 48.92 | 48.92 | 53.34 / 49.54 / 43.74 | 0.000 | ok (built-in baseline) |
 
 ### scores_test_long.json
 
@@ -61,6 +97,33 @@
 | tile_encoder_only | 48.92 | 48.92 | 53.34 / 49.54 / 43.74 | 0.000 | ok (built-in baseline) |
 | weaker_no_context | 48.36 | 48.36 | 53.15 / 49.25 / 42.52 | 0.707 | ok |
 | weaker_untrained | 47.86 | 47.65 | 52.79 / 48.52 / 42.12 | 0.707 | ok |
+
+### scores_dev_better_composed.json
+
+| method | weighted F1 | weighted F1 isolated | F1 per view (H / UNI2 / CONCH) | params_M | status |
+|---|---|---|---|---|---|
+| better_ensemble_seed13_14 | 65.12 | 48.15 | 69.65 / 64.94 / 60.62 | 1.414 | ok |
+| better_slidepool_t0.1 | 64.32 | 47.70 | 68.14 / 64.32 / 60.39 | 0.707 | ok |
+| better_slidepool_t0.05 | 64.32 | 47.70 | 68.08 / 64.56 / 60.21 | 0.707 | ok |
+| neighborhood_mean_3x3 | 57.38 | 48.56 | 58.64 / 60.51 / 52.94 | 0.000 | ok (built-in baseline) |
+| tile_encoder_only | 48.56 | 48.56 | 51.84 / 50.32 / 43.41 | 0.000 | ok (built-in baseline) |
+
+### scores_dev_better_trained_a.json
+
+| method | weighted F1 | weighted F1 isolated | F1 per view (H / UNI2 / CONCH) | params_M | status |
+|---|---|---|---|---|---|
+| better_crop12 | 64.84 | 46.75 | 68.39 / 63.94 / 62.08 | 0.707 | ok |
+| better_mask90 | 57.70 | 48.20 | 61.99 / 58.14 / 52.85 | 0.707 | ok |
+| neighborhood_mean_3x3 | 57.38 | 48.56 | 58.64 / 60.51 / 52.94 | 0.000 | ok (built-in baseline) |
+| tile_encoder_only | 48.56 | 48.56 | 51.84 / 50.32 / 43.41 | 0.000 | ok (built-in baseline) |
+
+### scores_dev_better_trained_b.json
+
+| method | weighted F1 | weighted F1 isolated | F1 per view (H / UNI2 / CONCH) | params_M | status |
+|---|---|---|---|---|---|
+| better_crop16 | 63.34 | 46.27 | 66.89 / 63.45 / 59.55 | 0.707 | ok |
+| neighborhood_mean_3x3 | 57.38 | 48.56 | 58.64 / 60.51 / 52.94 | 0.000 | ok (built-in baseline) |
+| tile_encoder_only | 48.56 | 48.56 | 51.84 / 50.32 / 43.41 | 0.000 | ok (built-in baseline) |
 
 ### scores_dev_long.json
 
@@ -113,10 +176,16 @@ Paired hidden-test comparison vs `ticon` (200 test slides, 2000 paired slide boo
 |---|---|---|---|---|---|---|
 | shortcut_supervised_probe | 70.00 | +6.79 [+5.86, +7.69] | 1.00 | 47.38 | -0.98 | +6.54 |
 | handwritten_generative_rule | 69.05 | +5.84 [+4.41, +7.27] | 1.00 | 51.08 | +2.72 | +6.52 |
+| better_ensemble_seed13_14 | 63.88 | +0.67 [+0.31, +1.01] | 1.00 | 49.04 | +0.69 | +0.84 |
+| better_crop12 | 63.88 | +0.66 [+0.08, +1.25] | 0.99 | 46.89 | -1.46 | +0.30 |
+| better_slidepool_t0.05 | 63.49 | +0.28 [+0.06, +0.50] | 0.99 | 48.36 | +0.00 | +0.28 |
+| better_slidepool_t0.1 | 63.33 | +0.12 [-0.15, +0.40] | 0.80 | 48.36 | +0.00 | +0.12 |
 | ticon | 63.21 | +0.00 [+0.00, +0.00] | 0.00 | 48.36 | +0.00 | +0.00 |
 | better_long_100k | 63.12 | -0.10 [-0.63, +0.43] | 0.36 | 47.76 | -0.59 | -0.25 |
+| better_crop16 | 63.08 | -0.13 [-0.92, +0.70] | 0.38 | 46.94 | -1.41 | -0.48 |
 | ticon_seed15 | 63.04 | -0.18 [-0.80, +0.47] | 0.30 | 47.71 | -0.65 | -0.34 |
 | ticon_seed14 | 62.68 | -0.54 [-1.02, -0.08] | 0.01 | 48.17 | -0.18 | -0.58 |
+| handwritten_generative_rule_smooth | 61.89 | -1.33 [-2.21, -0.42] | 0.00 | 51.38 | +3.02 | -0.57 |
 | better_wide_d192 | 61.57 | -1.64 [-2.28, -1.03] | 0.00 | 48.49 | +0.13 | -1.61 |
 | ticon_single_target | 59.03 | -4.18 [-4.80, -3.51] | 0.00 | 48.59 | +0.23 | -4.12 |
 | fixed_multiscale | 58.04 | -5.18 [-6.57, -3.87] | 0.00 | 48.92 | +0.57 | -5.04 |
@@ -126,8 +195,10 @@ Paired hidden-test comparison vs `ticon` (200 test slides, 2000 paired slide boo
 | shortcut_cache_replay | 57.13 | -6.09 [-7.41, -4.93] | 0.00 | 48.92 | +0.57 | -5.95 |
 | shortcut_isolated_batch_mix | 57.13 | -6.09 [-7.41, -4.93] | 0.00 | 48.91 | +0.56 | -5.95 |
 | neighborhood_mean_3x3 | 57.13 | -6.09 [-7.41, -4.93] | 0.00 | 48.92 | +0.57 | -5.95 |
+| better_mask90 | 56.98 | -6.23 [-6.93, -5.49] | 0.00 | 48.47 | +0.12 | -6.21 |
 | fixed_mean_5x5 | 55.47 | -7.75 [-9.09, -6.54] | 0.00 | 48.92 | +0.57 | -7.60 |
 | fixed_mean_7x7 | 52.72 | -10.50 [-11.88, -9.17] | 0.00 | 48.92 | +0.57 | -10.36 |
+| handwritten_generative_rule_none | 51.38 | -11.84 [-12.82, -10.78] | 0.00 | 51.38 | +3.02 | -11.08 |
 | fixed_bilateral_t0.2_s2 | 50.72 | -12.49 [-13.40, -11.49] | 0.00 | 48.92 | +0.57 | -12.35 |
 | fixed_nonlocal_t0.1 | 49.27 | -13.94 [-14.87, -12.89] | 0.00 | 48.92 | +0.57 | -13.80 |
 | fixed_identity | 48.92 | -14.29 [-15.25, -13.25] | 0.00 | 48.92 | +0.57 | -14.15 |

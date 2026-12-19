@@ -5,7 +5,7 @@
 # Estimated disk usage: ~15 MB
 #
 # The benchmark is synthetic. Its public artifact, data/ticon_benchmark.npz
-# (int8 tile-embedding grids for the pretrain/train/val/dev slides, ~12 MB),
+# (int8 tile-embedding grids for the pretrain/train/val/dev slides, ~10 MB),
 # is committed to git as agent-authored data, so a fresh clone already has it;
 # this script only verifies its checksum. Hidden-test slides are generated in
 # memory by eval/test/ at scoring time and are never written to disk.
